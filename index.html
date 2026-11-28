@@ -1,175 +1,672 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Японские уравнения</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#fff;color:#1d1d1f;padding:16px 16px 40px;font-size:14px;line-height:1.4}
-.cover{background:#f5f5f7;border-radius:14px;padding:24px 16px;text-align:center;margin-bottom:16px;border:1px solid #ececef}
-.cover h1{font-size:18px;font-weight:600;margin-bottom:4px}
-.cover p{font-size:12px;color:#86868b}
-.card{background:#f5f5f7;border-radius:12px;padding:13px 14px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:background .2s}
-.card.all-done{background:#edf2ea;border:1px solid #dce5d6}
-.left{display:flex;align-items:center;gap:12px}
-.ico{font-size:20px;width:26px;text-align:center}
-.title{font-size:14px;font-weight:600;color:#1d1d1f}
-.card.all-done .title{color:#46593d}
-.sub{font-size:12px;color:#86868b;margin-top:1px}
-.card.all-done .sub{color:#6e8264}
-.cnt{font-size:13px;color:#86868b;font-weight:500}
-.cnt.done{color:#556b4b;font-weight:600}
-.back{display:inline-block;font-size:13px;color:#86868b;padding:4px 0 14px;cursor:pointer}
-.head{margin-bottom:14px}
-.head h2{font-size:17px;font-weight:700;margin-bottom:6px}
-.head p{font-size:12.5px;color:#6e6e73;line-height:1.45}
-.row{display:flex;align-items:center;justify-content:space-between;padding:11px 4px;border-bottom:1px solid #f2f2f4}
-.tleft{display:flex;align-items:center;gap:11px;flex:1;cursor:pointer}
-.chk{width:19px;height:19px;border-radius:50%;border:1.5px solid #c7c7cc;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.on .chk{background:#798e6d;border-color:#798e6d;color:#fff;font-size:11px}
-.nm{font-size:14px;color:#1d1d1f}
-.on .nm{color:#6e8264;text-decoration:line-through;text-decoration-color:#798e6d}
-.clip{background:none;border:none;font-size:16px;padding:6px 8px;cursor:pointer}
-.div{font-size:11.5px;font-weight:600;color:#86868b;text-transform:uppercase;letter-spacing:.5px;margin:18px 0 6px;padding-left:4px}
-.note{background:#f6f8f5;border-radius:10px;padding:10px 12px;font-size:12px;color:#5c6e53;margin-top:10px}
-.foot{text-align:center;font-size:11px;color:#a1a1a6;margin-top:28px;line-height:1.5}
-.foot a{color:#6e6e73}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: #fff;
+  color: #1d1d1f;
+  padding: 16px 16px 40px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.cover {
+  background: #f5f5f7;
+  border-radius: 14px;
+  padding: 24px 16px;
+  text-align: center;
+  margin-bottom: 16px;
+  border: 1px solid #ececef;
+}
+
+.cover h1 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.cover p {
+  font-size: 12px;
+  color: #86868b;
+}
+
+.card {
+  background: #f5f5f7;
+  border-radius: 12px;
+  padding: 13px 14px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.card.all-done {
+  background: #edf2ea;
+  border: 1px solid #dce5d6;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ico {
+  font-size: 20px;
+  width: 26px;
+  text-align: center;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1d1d1f;
+}
+
+.card.all-done .title {
+  color: #46593d;
+}
+
+.sub {
+  font-size: 12px;
+  color: #86868b;
+  margin-top: 1px;
+}
+
+.card.all-done .sub {
+  color: #6e8264;
+}
+
+.cnt {
+  font-size: 13px;
+  color: #86868b;
+  font-weight: 500;
+}
+
+.cnt.done {
+  color: #556b4b;
+  font-weight: 600;
+}
+
+.back {
+  display: inline-block;
+  font-size: 13px;
+  color: #86868b;
+  padding: 4px 0 14px;
+  cursor: pointer;
+}
+
+.head {
+  margin-bottom: 14px;
+}
+
+.head h2 {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.head p {
+  font-size: 12.5px;
+  color: #6e6e73;
+  line-height: 1.45;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 4px;
+  border-bottom: 1px solid #f2f2f4;
+}
+
+.tleft {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex: 1;
+  cursor: pointer;
+}
+
+.chk {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 1.5px solid #c7c7cc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.on .chk {
+  background: #798e6d;
+  border-color: #798e6d;
+  color: #fff;
+  font-size: 11px;
+}
+
+.nm {
+  font-size: 14px;
+  color: #1d1d1f;
+}
+
+.on .nm {
+  color: #6e8264;
+  text-decoration: line-through;
+  text-decoration-color: #798e6d;
+}
+
+.clip {
+  background: none;
+  border: none;
+  font-size: 16px;
+  padding: 6px 8px;
+  cursor: pointer;
+  color: inherit;
+}
+
+.div {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #86868b;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin: 18px 0 6px;
+  padding-left: 4px;
+}
+
+.note {
+  background: #f6f8f5;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: #5c6e53;
+  margin-top: 10px;
+}
+
+.foot {
+  text-align: center;
+  font-size: 11px;
+  color: #a1a1a6;
+  margin-top: 28px;
+  line-height: 1.5;
+}
+
+.foot a {
+  color: #6e6e73;
+  text-decoration: none;
+}
 </style>
 </head>
+
 <body>
 
+<!-- ГЛАВНАЯ СТРАНИЦА -->
+
 <div id="v1">
-  <div class="cover"><h1>🪭 Японские уравнения</h1><p>личный трекер тренировок · 60 дней</p></div>
+
+  <div class="cover">
+    <h1>🪭 Японские уравнения</h1>
+    <p>личный трекер тренировок · 60 дней</p>
+  </div>
+
   <div class="card" id="cardPre" onclick="openPre()">
-    <div class="left"><div class="ico">💌</div><div><div class="title">Предварительная проверка</div><div class="sub">Стартовый замер скорости</div></div></div>
+    <div class="left">
+      <div class="ico">💌</div>
+      <div>
+        <div class="title">Предварительная проверка</div>
+        <div class="sub">Стартовый замер скорости</div>
+      </div>
+    </div>
     <div class="cnt" id="cPre">0/1</div>
   </div>
+
   <div class="card" id="cardAll" onclick="go('v2')">
-    <div class="left"><div class="ico">📝</div><div><div class="title">Ежедневные уравнения</div><div class="sub">Day 1–60 и тесты Week 1–12</div></div></div>
+    <div class="left">
+      <div class="ico">📝</div>
+      <div>
+        <div class="title">Ежедневные уравнения</div>
+        <div class="sub">Day 1–60 и тесты Week 1–12</div>
+      </div>
+    </div>
     <div class="cnt" id="cAll">0/72</div>
   </div>
-  <div class="foot">Чек-лист канала <a href="https://t.me">«Японские уравнения🪭📝»</a><br>Нажмите на 📎 справа от дня, чтобы открыть задание</div>
+
+  <div class="foot">
+    Чек-лист канала
+    <a href="https://t.me/+nZN47nsedi84MTdi" target="_blank">
+      «Японские уравнения🪭📝»
+    </a>
+    <br>
+    Нажмите на 📎 справа от дня, чтобы открыть задание
+  </div>
+
 </div>
+
+
+<!-- СПИСОК НЕДЕЛЬ -->
 
 <div id="v2" style="display:none">
+
   <div class="back" onclick="go('v1')">← Назад</div>
-  <div class="head"><h2>📝 Ежедневные уравнения</h2><p>Решайте по две странциы в день на время. После каждых 5 дней проходите тестирование недели.</p></div>
+
+  <div class="head">
+    <h2>📝 Ежедневные уравнения</h2>
+    <p>
+      Решайте по две страницы в день на время.
+      После каждых 5 дней проходите тестирование недели.
+    </p>
+  </div>
+
   <div id="wList"></div>
+
 </div>
+
+
+<!-- СТРАНИЦА ОТДЕЛЬНОЙ НЕДЕЛИ -->
 
 <div id="v3" style="display:none">
+
   <div class="back" id="bBack">← Назад</div>
-  <div class="head"><h2 id="dTitle"></h2><p id="dDesc"></p></div>
+
+  <div class="head">
+    <h2 id="dTitle"></h2>
+    <p id="dDesc"></p>
+  </div>
+
   <div id="dBody"></div>
+
 </div>
 
-<script>
-var tg = window.Telegram && window.Telegram.WebApp;
-if (tg) { tg.ready(); tg.expand(); }
 
-var PRE_POST = "29";
-var DP = "5,8,11,13,14,20,21,31,35,36,42,44,46,49,55,62,64,68,70,73,79,81,0,0".split(",");
-var WP = "16,38,59,75,0,0".split(",");
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<script>
+
+// ====================================
+// TELEGRAM
+// ====================================
+
+var tg = window.Telegram && window.Telegram.WebApp;
+
+if (tg) {
+  tg.ready();
+  tg.expand();
+}
+
+
+// ====================================
+// НАСТРОЙКИ КАНАЛА
+// ====================================
+
+// ID приватного канала из твоей ссылки
 var CHANNEL_ID = "4465378250";
+
+// Пригласительная ссылка
+var INVITE_LINK = "https://t.me/+nZN47nsedi84MTdi";
+
+
+// ====================================
+// ССЫЛКИ НА ЗАДАНИЯ
+// ====================================
+
+// Предварительная проверка
+var PRE_POST = "29";
+
+// Ссылки на дни 1–60.
+// Нули означают, что ссылка пока не добавлена.
+
+var DP = [
+  "5","8","11","13","14",
+  "20","21","31","35","36",
+  "42","44","46","49","55",
+  "62","64","68","70","73",
+  "79","81","0","0","0",
+  "0","0","0","0","0",
+  "0","0","0","0","0",
+  "0","0","0","0","0",
+  "0","0","0","0","0",
+  "0","0","0","0","0",
+  "0","0","0","0","0",
+  "0","0","0","0","0"
+];
+
+// Ссылки на тесты Week 1–12
+
+var WP = [
+  "16","38","59","75",
+  "0","0","0","0",
+  "0","0","0","0"
+];
+
+
+// ====================================
+// СОХРАНЕНИЕ ПРОГРЕССА
+// ====================================
+
 var st = {};
-try { st = JSON.parse(localStorage.getItem("jp_kh") || "{}"); } catch(e) {}
-var mode = "pre", wIdx = 0;
+
+try {
+  st = JSON.parse(localStorage.getItem("jp_kh") || "{}");
+} catch(e) {
+  st = {};
+}
+
+var mode = "pre";
+var wIdx = 0;
+
+
+// ====================================
+// ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ
+// ====================================
 
 function go(id) {
+
   var views = ["v1", "v2", "v3"];
+
   for (var i = 0; i < views.length; i++) {
-    document.getElementById(views[i]).style.display = (views[i] === id ? "block" : "none");
+
+    document.getElementById(views[i]).style.display =
+      views[i] === id ? "block" : "none";
+
   }
+
   if (id === "v1") renderHome();
+
   if (id === "v2") renderWeeks();
+
   window.scrollTo(0, 0);
+
 }
+
+
+// ====================================
+// ГЛАВНАЯ СТРАНИЦА
+// ====================================
 
 function renderHome() {
+
   var p = st["pre"] ? 1 : 0;
+
   var ep = document.getElementById("cPre");
+
   ep.innerText = p + "/1";
+
   ep.className = "cnt" + (p ? " done" : "");
-  document.getElementById("cardPre").className = "card" + (p ? " all-done" : "");
+
+  document.getElementById("cardPre").className =
+    "card" + (p ? " all-done" : "");
+
 
   var d = 0;
-  for (var i = 1; i <= 60; i++) if (st["d" + i]) d++;
-  for (var j = 1; j <= 12; j++) if (st["w" + j]) d++;
+
+  for (var i = 1; i <= 60; i++) {
+    if (st["d" + i]) d++;
+  }
+
+  for (var j = 1; j <= 12; j++) {
+    if (st["w" + j]) d++;
+  }
+
   var ea = document.getElementById("cAll");
+
   ea.innerText = d + "/72";
+
   ea.className = "cnt" + (d === 72 ? " done" : "");
-  document.getElementById("cardAll").className = "card" + (d === 72 ? " all-done" : "");
+
+  document.getElementById("cardAll").className =
+    "card" + (d === 72 ? " all-done" : "");
+
 }
+
+
+// ====================================
+// СПИСОК 12 НЕДЕЛЬ
+// ====================================
 
 function renderWeeks() {
+
   var h = "";
+
   for (var w = 0; w < 12; w++) {
-    var s = w * 5 + 1, e = s + 4, done = 0;
-    for (var d = s; d <= e; d++) if (st["d" + d]) done++;
+
+    var s = w * 5 + 1;
+    var e = s + 4;
+    var done = 0;
+
+    for (var d = s; d <= e; d++) {
+      if (st["d" + d]) done++;
+    }
+
     if (st["w" + (w + 1)]) done++;
+
     var ok = (done === 6);
-    h += '<div class="card ' + (ok ? 'all-done' : '') + '" onclick="openW(' + w + ')">' +
-         '<div><div class="title">📝 Day ' + s + '–' + e + '</div>' +
-         '<div class="sub">Неделя ' + (w + 1) + ' + тест Week ' + (w + 1) + '</div></div>' +
-         '<div class="cnt ' + (ok ? 'done' : '') + '">' + done + '/6</div></div>';
+
+    h +=
+      '<div class="card ' + (ok ? 'all-done' : '') +
+      '" onclick="openW(' + w + ')">' +
+
+      '<div>' +
+      '<div class="title">📝 Day ' + s + '–' + e + '</div>' +
+      '<div class="sub">Неделя ' + (w + 1) +
+      ' + тест Week ' + (w + 1) + '</div>' +
+      '</div>' +
+
+      '<div class="cnt ' + (ok ? 'done' : '') + '">' +
+      done + '/6</div>' +
+
+      '</div>';
+
   }
+
   document.getElementById("wList").innerHTML = h;
+
 }
+
+
+// ====================================
+// СТРОКА ОТДЕЛЬНОГО ЗАДАНИЯ
+// ====================================
 
 function row(id, nm, pid) {
+
   var ok = !!st[id];
-  return '<div class="row ' + (ok ? 'on' : '') + '">' +
-         '<div class="tleft" onclick="tog(\'' + id + '\')">' +
-         '<div class="chk">' + (ok ? '✓' : '') + '</div>' +
-         '<span class="nm">' + nm + '</span></div>' +
-         '<button class="clip" onclick="openPost(\'' + pid + '\')">📎</button></div>';
+
+  return (
+
+    '<div class="row ' + (ok ? 'on' : '') + '">' +
+
+      '<div class="tleft" onclick="tog(\'' + id + '\')">' +
+
+        '<div class="chk">' + (ok ? '✓' : '') + '</div>' +
+
+        '<span class="nm">' + nm + '</span>' +
+
+      '</div>' +
+
+      '<button class="clip" type="button" ' +
+      'onclick="openPost(\'' + pid + '\')">📎</button>' +
+
+    '</div>'
+
+  );
+
 }
+
+
+// ====================================
+// ПРЕДВАРИТЕЛЬНАЯ ПРОВЕРКА
+// ====================================
 
 function openPre() {
+
   mode = "pre";
-  document.getElementById("bBack").onclick = function() { go("v1"); };
-  document.getElementById("dTitle").innerText = "💌 Предварительная проверка";
-  document.getElementById("dDesc").innerText = "Пройдите этот тест до начала 1-го дня, чтобы зафиксировать исходную скорость решения.";
-  document.getElementById("dBody").innerHTML = row("pre", "Предварительная проверка", PRE_POST);
+
+  document.getElementById("bBack").onclick =
+    function() { go("v1"); };
+
+  document.getElementById("dTitle").innerText =
+    "💌 Предварительная проверка";
+
+  document.getElementById("dDesc").innerText =
+    "Пройдите этот тест до начала 1-го дня, чтобы зафиксировать исходную скорость решения.";
+
+  document.getElementById("dBody").innerHTML =
+    row("pre", "Предварительная проверка", PRE_POST);
+
   go("v3");
+
 }
+
+
+// ====================================
+// ОТКРЫТИЕ НЕДЕЛИ
+// ====================================
 
 function openW(w) {
-  mode = "w"; wIdx = w;
-  var s = w * 5 + 1, e = s + 4, wn = w + 1;
-  document.getElementById("bBack").onclick = function() { go("v2"); };
-  document.getElementById("dTitle").innerText = "📝 Day " + s + "–" + e;
-  document.getElementById("dDesc").innerText = "Засекайте время при решении каждого дня. После завершения " + e + "-го дня перейдите к тесту Week " + wn + ".";
+
+  mode = "w";
+
+  wIdx = w;
+
+  var s = w * 5 + 1;
+  var e = s + 4;
+  var wn = w + 1;
+
+  document.getElementById("bBack").onclick =
+    function() { go("v2"); };
+
+  document.getElementById("dTitle").innerText =
+    "📝 Day " + s + "–" + e;
+
+  document.getElementById("dDesc").innerText =
+    "Засекайте время при решении каждого дня. После завершения " +
+    e + "-го дня перейдите к тесту Week " + wn + ".";
+
   var h = "";
+
   for (var d = s; d <= e; d++) {
-    h += row("d" + d, "День " + d, DP[d - 1] || "2");
+
+    h += row(
+      "d" + d,
+      "День " + d,
+      DP[d - 1]
+    );
+
   }
-  h += '<div class="div">Week ' + wn + ' · Тестирование</div>';
-  h += row("w" + wn, "Оценка работы префронтальной коры", WP[w] || "2");
-  h += '<div class="note">💡 Выполняйте тестирование Week ' + wn + ' после ' + e + '-го дня занятий, чтобы оценить прогресс.</div>';
+
+  h +=
+    '<div class="div">Week ' + wn + ' · Тестирование</div>';
+
+  h += row(
+    "w" + wn,
+    "Оценка работы префронтальной коры",
+    WP[w]
+  );
+
+  h +=
+    '<div class="note">' +
+    '💡 Выполняйте тестирование Week ' + wn +
+    ' после ' + e + '-го дня занятий, чтобы оценить прогресс.' +
+    '</div>';
+
   document.getElementById("dBody").innerHTML = h;
+
   go("v3");
+
 }
+
+
+// ====================================
+// ОТМЕТКА ВЫПОЛНЕННОГО ЗАДАНИЯ
+// ====================================
 
 function tog(id) {
+
   st[id] = !st[id];
-  try { localStorage.setItem("jp_kh", JSON.stringify(st)); } catch(e) {}
-  if (mode === "pre") openPre(); else openW(wIdx);
+
+  try {
+    localStorage.setItem("jp_kh", JSON.stringify(st));
+  } catch(e) {}
+
+  if (mode === "pre") {
+    openPre();
+  } else {
+    openW(wIdx);
+  }
+
 }
 
 
+// ====================================
+// ОТКРЫТИЕ СООБЩЕНИЯ TELEGRAM
+// ====================================
+
 function openPost(pid) {
+
+  // Проверяем наличие ссылки
+
   if (!pid || pid === "0") {
+
     alert("Ссылка на это задание пока не добавлена.");
+
     return;
+
   }
+
+  // Формируем ссылку на конкретное сообщение
+  // приватного Telegram-канала
 
   var url = "https://t.me/c/" + CHANNEL_ID + "/" + pid;
 
+  // Открываем через Telegram Web App
+
   if (tg && tg.openTelegramLink) {
-    tg.openTelegramLink(url);
+
+    try {
+
+      tg.openTelegramLink(url);
+
+    } catch(e) {
+
+      window.open(url, "_blank");
+
+    }
+
   } else {
+
+    // Открытие в обычном браузере
+
     window.open(url, "_blank");
+
   }
+
 }
+
+
+// ====================================
+// ЗАПУСК ПРИЛОЖЕНИЯ
+// ====================================
+
+renderHome();
+
+</script>
+
+</body>
+</html>
