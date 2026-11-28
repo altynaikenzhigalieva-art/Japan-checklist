@@ -1,397 +1,73 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Японские уравнения — Чек-лист</title>
-  <script src="https://telegram.org"></script>
-  <style>
-    :root {
-      --bg-color: #f4f4f6;
-      --card-bg: #ffffff;
-      --text-main: #1c1c1e;
-      --text-muted: #8e8e93;
-      --accent: #ff5e7e;
-      --accent-soft: #ffeef2;
-      --border: #e5e5ea;
-      --shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      background-color: var(--bg-color);
-      color: var(--text-main);
-      padding: 16px;
-      padding-bottom: 40px;
-    }
-
-    .banner {
-      background: linear-gradient(135deg, #2b2d42 0%, #4a4e69 100%);
-      border-radius: 18px;
-      padding: 22px 18px;
-      color: #fff;
-      text-align: center;
-      margin-bottom: 16px;
-      box-shadow: 0 6px 16px rgba(43, 45, 66, 0.2);
-    }
-
-    .banner h1 {
-      font-size: 20px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .banner p {
-      font-size: 13px;
-      opacity: 0.85;
-    }
-
-    .overall-card {
-      background: var(--card-bg);
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .overall-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    .progress-bar-bg {
-      height: 8px;
-      background: #ebebf0;
-      border-radius: 99px;
-      overflow: hidden;
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      background: var(--accent);
-      width: 0%;
-      border-radius: 99px;
-      transition: width 0.3s ease;
-    }
-
-    .menu-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .menu-card {
-      background: var(--card-bg);
-      border-radius: 16px;
-      padding: 15px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: var(--shadow);
-      cursor: pointer;
-    }
-
-    .menu-card:active {
-      transform: scale(0.98);
-    }
-
-    .menu-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .menu-icon {
-      font-size: 24px;
-      width: 36px;
-      height: 36px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--bg-color);
-      border-radius: 10px;
-    }
-
-    .menu-title {
-      font-size: 16px;
-      font-weight: 600;
-    }
-
-    .menu-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .menu-counter {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-muted);
-      background: var(--bg-color);
-      padding: 5px 10px;
-      border-radius: 10px;
-    }
-
-    .menu-counter.done {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .detail-view {
-      display: none;
-    }
-
-    .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text-main);
-      background: none;
-      border: none;
-      padding: 6px 0 14px 0;
-      cursor: pointer;
-    }
-
-    .detail-header {
-      background: var(--card-bg);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow);
-    }
-
-    .detail-header h2 {
-      font-size: 18px;
-      margin-bottom: 4px;
-    }
-
-    .detail-header p {
-      font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.4;
-    }
-
-    .day-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .day-item {
-      background: var(--card-bg);
-      border-radius: 14px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: var(--shadow);
-    }
-
-    .day-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex: 1;
-      cursor: pointer;
-    }
-
-    .checkbox {
-      width: 22px;
-      height: 22px;
-      border-radius: 7px;
-      border: 2px solid #c7c7cc;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .day-item.checked .checkbox {
-      background: var(--accent);
-      border-color: var(--accent);
-    }
-
-    .day-item.checked .checkbox::after {
-      content: "✓";
-      color: #fff;
-      font-size: 14px;
-      font-weight: bold;
-    }
-
-    .day-badge {
-      font-size: 12px;
-      font-weight: 600;
-      background: var(--bg-color);
-      color: var(--text-muted);
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
-
-    .day-title {
-      font-size: 15px;
-      font-weight: 500;
-    }
-
-    .day-item.checked .day-title {
-      text-decoration: line-through;
-      color: var(--text-muted);
-    }
-
-    .link-btn {
-      text-decoration: none;
-      font-size: 18px;
-      padding: 6px 8px;
-      border-radius: 10px;
-      background: var(--bg-color);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .footer-note {
-      text-align: center;
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 24px;
-      line-height: 1.5;
-    }
-
-    .footer-note a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Японские уравнения</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#f4f4f6;color:#1c1c1e;padding:16px}
+.banner{background:linear-gradient(135deg,#2b2d42,#4a4e69);border-radius:18px;padding:20px;color:#fff;text-align:center;margin-bottom:14px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.row{display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.bar{height:8px;background:#ebebf0;border-radius:9px;margin-top:8px;overflow:hidden}
+.fill{height:100%;background:#ff5e7e;width:0%;transition:.3s}
+.badge{background:#f4f4f6;padding:4px 9px;border-radius:8px;font-size:13px;font-weight:600;color:#8e8e93}
+.badge.ok{background:#ffeef2;color:#ff5e7e}
+.chk{width:22px;height:22px;border:2px solid #c7c7cc;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;margin-right:10px}
+.done .chk{background:#ff5e7e;border-color:#ff5e7e;color:#fff}
+.done .txt{text-decoration:line-through;color:#8e8e93}
+a.lnk{text-decoration:none;background:#f4f4f6;padding:6px 10px;border-radius:8px;font-size:16px}
+</style>
 </head>
 <body>
-
-  <div id="homeView">
-    <div class="banner">
-      <h1>Японские уравнения 🪭📝</h1>
-      <p>Трекер прогресса по дням и неделям</p>
-    </div>
-
-    <div class="overall-card">
-      <div class="overall-header">
-        <span>Общий прогресс</span>
-        <span id="totalCounter">0 / 26</span>
-      </div>
-      <div class="progress-bar-bg">
-        <div class="progress-bar-fill" id="totalProgressBar"></div>
-      </div>
-    </div>
-
-    <div class="menu-list" id="menuList"></div>
-
-    <div class="footer-note">
-      Чек-лист для канала <a href="https://t.me" target="_blank">«Японские уравнения🪭📝»</a><br/>
-      Нажимай на 🔗 рядом с днём, чтобы открыть задание
-    </div>
-  </div>
-
-  <div id="detailView" class="detail-view">
-    <button class="back-btn" onclick="goHome()">← Назад к неделям</button>
-    <div class="detail-header">
-      <h2 id="detailTitle"></h2>
-      <p id="detailDesc"></p>
-    </div>
-    <div class="day-list" id="dayList"></div>
-  </div>
-
-  <script>
-    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
-
-    const CHANNEL_ID = "4465378250";
-
-    const weeksData = [
-      {
-        id: "pre",
-        icon: "❤️",
-        title: "Предварительная проверка",
-        subtitle: "Стартовый замер скорости",
-        description: "Пройдите предварительную проверку перед началом 25-дневного курса.",
-        days: [
-          { id: "pre_1", badge: "START", title: "Предварительная проверка 📝", postId: 3 }
-        ]
-      },
-      {
-        id: "week1",
-        icon: "🌸",
-        title: "Week 1",
-        subtitle: "Дни 1 – 5",
-        description: "Первая неделя тренировок. Засекайте время и отмечайте выполненные дни галочкой.",
-        days: [
-          { id: "d1", badge: "DAY 01", title: "День 1 📝", postId: 4 },
-          { id: "d2", badge: "DAY 02", title: "День 2 📝", postId: 5 },
-          { id: "d3", badge: "DAY 03", title: "День 3 📝", postId: 6 },
-          { id: "d4", badge: "DAY 04", title: "День 4 📝", postId: 7 },
-          { id: "d5", badge: "DAY 05", title: "День 5 📝", postId: 8 }
-        ]
-      },
-      {
-        id: "week2",
-        icon: "🎋",
-        title: "Week 2",
-        subtitle: "Дни 6 – 10",
-        description: "Вторая неделя. Старайтесь решать быстрее, чем на первой неделе!",
-        days: [
-          { id: "d6", badge: "DAY 06", title: "День 6 📝", postId: 9 },
-          { id: "d7", badge: "DAY 07", title: "День 7 📝", postId: 10 },
-          { id: "d8", badge: "DAY 08", title: "День 8 📝", postId: 11 },
-          { id: "d9", badge: "DAY 09", title: "День 9 📝", postId: 12 },
-          { id: "d10", badge: "DAY 10", title: "День 10 📝", postId: 13 }
-        ]
-      },
-      {
-        id: "week3",
-        icon: "🏮",
-        title: "Week 3",
-        subtitle: "Дни 11 – 15",
-        description: "Экватор курса! Регулярность важнее всего.",
-        days: [
-          { id: "d11", badge: "DAY 11", title: "День 11 📝", postId: 14 },
-          { id: "d12", badge: "DAY 12", title: "День 12 📝", postId: 15 },
-          { id: "d13", badge: "DAY 13", title: "День 13 📝", postId: 16 },
-          { id: "d14", badge: "DAY 14", title: "День 14 📝", postId: 17 },
-          { id: "d15", badge: "DAY 15", title: "День 15 📝", postId: 18 }
-        ]
-      },
-      {
-        id: "week4",
-        icon: "⛩️",
-        title: "Week 4",
-        subtitle: "Дни 16 – 20",
-        description: "Четвёртая неделя. Мозг уже работает заметно быстрее!",
-        days: [
-          { id: "d16", badge: "DAY 16", title: "День 16 📝", postId: 19 },
-          { id: "d17", badge: "DAY 17", title: "День 17 📝", postId: 20 },
-          { id: "d18", badge: "DAY 18", title: "День 18 📝", postId: 21 },
-          { id: "d19", badge: "DAY 19", title: "День 19 📝", postId: 22 },
-          { id: "d20", badge: "DAY 20", title: "День 20 📝", postId: 23 }
-        ]
-      },
-      {
-        id: "week5",
-        icon: "🎌",
-        title: "Week 5 (Финиш)",
-        subtitle: "Дни 21 – 25",
-        description: "Финальный рывок до 25-го дня!",
-        days: [
-          { id: "d21", badge: "DAY 21", title: "День 21 📝", postId: 24 },
-          { id: "d22", badge: "DAY 22", title: "День 22 📝", postId: 25 },
+<div id="home">
+  <div class="banner"><h3>Японские уравнения 🪭📝</h3><small>Трекер прогресса</small></div>
+  <div class="card"><div class="row"><b>Общий прогресс</b><span id="tot">0/26</span></div><div class="bar"><div class="fill" id="pbar"></div></div></div>
+  <div id="list"></div>
+</div>
+<div id="sub" style="display:none">
+  <div onclick="showHome()" style="padding:8px 0 14px;font-weight:600;cursor:pointer">← Назад</div>
+  <h3 id="wtitle" style="margin-bottom:12px"></h3>
+  <div id="days"></div>
+</div>
+<script>
+const CH="4465378250";
+const W=[
+  {t:"❤️ Проверка",s:"Старт",d:[["START","Предварительная проверка 📝",3]]},
+  {t:"🌸 Week 1",s:"Дни 1–5",d:[["DAY 1","День 1 📝",4],["DAY 2","День 2 📝",5],["DAY 3","День 3 📝",6],["DAY 4","День 4 📝",7],["DAY 5","День 5 📝",8]]},
+  {t:"🎋 Week 2",s:"Дни 6–10",d:[["DAY 6","День 6 📝",9],["DAY 7","День 7 📝",10],["DAY 8","День 8 📝",11],["DAY 9","День 9 📝",12],["DAY 10","День 10 📝",13]]},
+  {t:"🏮 Week 3",s:"Дни 11–15",d:[["DAY 11","День 11 📝",14],["DAY 12","День 12 📝",15],["DAY 13","День 13 📝",16],["DAY 14","День 14 📝",17],["DAY 15","День 15 📝",18]]},
+  {t:"⛩️ Week 4",s:"Дни 16–20",d:[["DAY 16","День 16 📝",19],["DAY 17","День 17 📝",20],["DAY 18","День 18 📝",21],["DAY 19","День 19 📝",22],["DAY 20","День 20 📝",23]]},
+  {t:"🎌 Week 5",s:"Дни 21–25",d:[["DAY 21","День 21 📝",24],["DAY 22","День 22 📝",25],["DAY 23","День 23 📝",26],["DAY 24","День 24 📝",27],["DAY 25","День 25 📝",28]]}
+];
+let st=JSON.parse(localStorage.getItem("jp1")||"{}");
+function showHome(){
+  document.getElementById("sub").style.display="none";
+  document.getElementById("home").style.display="block";
+  let a=0,b=0,h="";
+  W.forEach((w,i)=>{
+    let n=w.d.filter(x=>st[x[0]]).length;
+    a+=w.d.length; b+=n;
+    h+=`<div class="card row" onclick="openW(${i})"><div><b>${w.t}</b><br><small style="color:#8e8e93">${w.s}</small></div><span class="badge ${n==w.d.length?'ok':''}">${n}/${w.d.length}</span></div>`;
+  });
+  document.getElementById("list").innerHTML=h;
+  document.getElementById("tot").innerText=b+"/"+a;
+  document.getElementById("pbar").style.width=(b/a*100)+"%";
+}
+function openW(i){
+  document.getElementById("home").style.display="none";
+  document.getElementById("sub").style.display="block";
+  document.getElementById("wtitle").innerText=W[i].t;
+  let h="";
+  W[i].d.forEach(x=>{
+    let ok=st[x[0]];
+    h+=`<div class="card row ${ok?'done':''}"><div onclick="tog(${i},'${x[0]}')" style="flex:1;display:flex;align-items:center"><span class="chk">${ok?'✓':''}</span><span class="txt">${x[1]}</span></div><a class="lnk" href="https://t.me{CH}/${x[2]}">🔗</a></div>`;
+  });
+  document.getElementById("days").innerHTML=h;
+}
+function tog(i,k){st[k]=!st[k];localStorage.setItem("jp1",JSON.stringify(st));openW(i);}
+showHome();
+</script>
+</body>
+</html>
