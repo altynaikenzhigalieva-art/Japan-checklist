@@ -32,7 +32,6 @@
       padding-bottom: 40px;
     }
 
-    /* Баннер сверху */
     .banner {
       background: linear-gradient(135deg, #2b2d42 0%, #4a4e69 100%);
       border-radius: 18px;
@@ -41,15 +40,12 @@
       text-align: center;
       margin-bottom: 16px;
       box-shadow: 0 6px 16px rgba(43, 45, 66, 0.2);
-      position: relative;
-      overflow: hidden;
     }
 
     .banner h1 {
       font-size: 20px;
       font-weight: 700;
       margin-bottom: 6px;
-      letter-spacing: 0.3px;
     }
 
     .banner p {
@@ -57,7 +53,6 @@
       opacity: 0.85;
     }
 
-    /* Общий прогресс */
     .overall-card {
       background: var(--card-bg);
       border-radius: 16px;
@@ -89,7 +84,6 @@
       transition: width 0.3s ease;
     }
 
-    /* Карточки меню (главный экран) */
     .menu-list {
       display: flex;
       flex-direction: column;
@@ -105,7 +99,6 @@
       justify-content: space-between;
       box-shadow: var(--shadow);
       cursor: pointer;
-      transition: transform 0.12s ease;
     }
 
     .menu-card:active {
@@ -154,7 +147,6 @@
       color: var(--accent);
     }
 
-    /* Внутренний экран списка дней */
     .detail-view {
       display: none;
     }
@@ -223,7 +215,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.15s ease;
       flex-shrink: 0;
     }
 
@@ -286,7 +277,6 @@
 </head>
 <body>
 
-  <!-- ГЛАВНЫЙ ЭКРАН -->
   <div id="homeView">
     <div class="banner">
       <h1>Японские уравнения 🪭📝</h1>
@@ -296,7 +286,7 @@
     <div class="overall-card">
       <div class="overall-header">
         <span>Общий прогресс</span>
-        <span id="totalCounter">0 / 25</span>
+        <span id="totalCounter">0 / 26</span>
       </div>
       <div class="progress-bar-bg">
         <div class="progress-bar-fill" id="totalProgressBar"></div>
@@ -306,12 +296,11 @@
     <div class="menu-list" id="menuList"></div>
 
     <div class="footer-note">
-      Чек-лист для канала <a href="https://t.me/+nZN47nsedi84MTdi" target="_blank">«Японские уравнения🪭📝»</a><br/>
+      Чек-лист для канала <a href="https://t.me" target="_blank">«Японские уравнения🪭📝»</a><br/>
       Нажимай на 🔗 рядом с днём, чтобы открыть задание
     </div>
   </div>
 
-  <!-- ЭКРАН ВЫБРАННОЙ НЕДЕЛИ -->
   <div id="detailView" class="detail-view">
     <button class="back-btn" onclick="goHome()">← Назад к неделям</button>
     <div class="detail-header">
@@ -322,15 +311,14 @@
   </div>
 
   <script>
-    const tg = window.Telegram.WebApp;
-    tg.ready();
-    tg.expand();
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
 
-    // Внутренний ID вашего канала для прямых ссылок на посты
     const CHANNEL_ID = "4465378250";
 
-    // НАСТРОЙКА НЕДЕЛЬ И ДНЕЙ
-    // Замените postId на реальные номера постов из вашего канала!
     const weeksData = [
       {
         id: "pre",
@@ -395,3 +383,15 @@
           { id: "d17", badge: "DAY 17", title: "День 17 📝", postId: 20 },
           { id: "d18", badge: "DAY 18", title: "День 18 📝", postId: 21 },
           { id: "d19", badge: "DAY 19", title: "День 19 📝", postId: 22 },
+          { id: "d20", badge: "DAY 20", title: "День 20 📝", postId: 23 }
+        ]
+      },
+      {
+        id: "week5",
+        icon: "🎌",
+        title: "Week 5 (Финиш)",
+        subtitle: "Дни 21 – 25",
+        description: "Финальный рывок до 25-го дня!",
+        days: [
+          { id: "d21", badge: "DAY 21", title: "День 21 📝", postId: 24 },
+          { id: "d22", badge: "DAY 22", title: "День 22 📝", postId: 25 },
