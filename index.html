@@ -17,7 +17,6 @@
       --shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
     }
 
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -26,14 +25,12 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-
     body {
       background-color: var(--bg-color);
       color: var(--text-main);
       padding: 16px;
       padding-bottom: 40px;
     }
-
 
     /* Баннер сверху */
     .banner {
@@ -48,7 +45,6 @@
       overflow: hidden;
     }
 
-
     .banner h1 {
       font-size: 20px;
       font-weight: 700;
@@ -56,12 +52,10 @@
       letter-spacing: 0.3px;
     }
 
-
     .banner p {
       font-size: 13px;
       opacity: 0.85;
     }
-
 
     /* Общий прогресс */
     .overall-card {
@@ -72,7 +66,6 @@
       box-shadow: var(--shadow);
     }
 
-
     .overall-header {
       display: flex;
       justify-content: space-between;
@@ -81,14 +74,12 @@
       margin-bottom: 8px;
     }
 
-
     .progress-bar-bg {
       height: 8px;
       background: #ebebf0;
       border-radius: 99px;
       overflow: hidden;
     }
-
 
     .progress-bar-fill {
       height: 100%;
@@ -98,14 +89,12 @@
       transition: width 0.3s ease;
     }
 
-
     /* Карточки меню (главный экран) */
     .menu-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
-
 
     .menu-card {
       background: var(--card-bg);
@@ -119,18 +108,15 @@
       transition: transform 0.12s ease;
     }
 
-
     .menu-card:active {
       transform: scale(0.98);
     }
-
 
     .menu-left {
       display: flex;
       align-items: center;
       gap: 12px;
     }
-
 
     .menu-icon {
       font-size: 24px;
@@ -143,19 +129,16 @@
       border-radius: 10px;
     }
 
-
     .menu-title {
       font-size: 16px;
       font-weight: 600;
     }
-
 
     .menu-sub {
       font-size: 12px;
       color: var(--text-muted);
       margin-top: 2px;
     }
-
 
     .menu-counter {
       font-size: 14px;
@@ -164,21 +147,17 @@
       background: var(--bg-color);
       padding: 5px 10px;
       border-radius: 10px;
-
-}
-
+    }
 
     .menu-counter.done {
       background: var(--accent-soft);
       color: var(--accent);
     }
 
-
     /* Внутренний экран списка дней */
     .detail-view {
       display: none;
     }
-
 
     .back-btn {
       display: inline-flex;
@@ -193,7 +172,6 @@
       cursor: pointer;
     }
 
-
     .detail-header {
       background: var(--card-bg);
       border-radius: 16px;
@@ -202,12 +180,10 @@
       box-shadow: var(--shadow);
     }
 
-
     .detail-header h2 {
       font-size: 18px;
       margin-bottom: 4px;
     }
-
 
     .detail-header p {
       font-size: 13px;
@@ -215,13 +191,11 @@
       line-height: 1.4;
     }
 
-
     .day-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
-
 
     .day-item {
       background: var(--card-bg);
@@ -233,7 +207,6 @@
       box-shadow: var(--shadow);
     }
 
-
     .day-left {
       display: flex;
       align-items: center;
@@ -241,7 +214,6 @@
       flex: 1;
       cursor: pointer;
     }
-
 
     .checkbox {
       width: 22px;
@@ -255,12 +227,10 @@
       flex-shrink: 0;
     }
 
-
     .day-item.checked .checkbox {
       background: var(--accent);
       border-color: var(--accent);
     }
-
 
     .day-item.checked .checkbox::after {
       content: "✓";
@@ -268,7 +238,6 @@
       font-size: 14px;
       font-weight: bold;
     }
-
 
     .day-badge {
       font-size: 12px;
@@ -279,18 +248,15 @@
       border-radius: 6px;
     }
 
-
     .day-title {
       font-size: 15px;
       font-weight: 500;
     }
 
-
     .day-item.checked .day-title {
       text-decoration: line-through;
       color: var(--text-muted);
     }
-
 
     .link-btn {
       text-decoration: none;
@@ -303,7 +269,6 @@
       justify-content: center;
     }
 
-
     .footer-note {
       text-align: center;
       font-size: 12px;
@@ -311,7 +276,6 @@
       margin-top: 24px;
       line-height: 1.5;
     }
-
 
     .footer-note a {
       color: var(--accent);
@@ -322,14 +286,12 @@
 </head>
 <body>
 
-
   <!-- ГЛАВНЫЙ ЭКРАН -->
   <div id="homeView">
     <div class="banner">
       <h1>Японские уравнения 🪭📝</h1>
       <p>Трекер прогресса по дням и неделям</p>
     </div>
-
 
     <div class="overall-card">
       <div class="overall-header">
@@ -341,16 +303,13 @@
       </div>
     </div>
 
-
     <div class="menu-list" id="menuList"></div>
-
 
     <div class="footer-note">
       Чек-лист для канала <a href="https://t.me/+nZN47nsedi84MTdi" target="_blank">«Японские уравнения🪭📝»</a><br/>
       Нажимай на 🔗 рядом с днём, чтобы открыть задание
     </div>
   </div>
-
 
   <!-- ЭКРАН ВЫБРАННОЙ НЕДЕЛИ -->
   <div id="detailView" class="detail-view">
@@ -362,16 +321,13 @@
     <div class="day-list" id="dayList"></div>
   </div>
 
-
   <script>
     const tg = window.Telegram.WebApp;
     tg.ready();
     tg.expand();
 
-
     // Внутренний ID вашего канала для прямых ссылок на посты
     const CHANNEL_ID = "4465378250";
-
 
     // НАСТРОЙКА НЕДЕЛЬ И ДНЕЙ
     // Замените postId на реальные номера постов из вашего канала!
@@ -379,8 +335,7 @@
       {
         id: "pre",
         icon: "❤️",
-
-title: "Предварительная проверка",
+        title: "Предварительная проверка",
         subtitle: "Стартовый замер скорости",
         description: "Пройдите предварительную проверку перед началом 25-дневного курса.",
         days: [
