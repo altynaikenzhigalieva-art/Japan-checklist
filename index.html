@@ -1,0 +1,285 @@
+border-radius: 10px;
+  background: var(--bg-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-note {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 24px;
+  line-height: 1.5;
+}
+
+.footer-note a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+
+<div class="overall-card">
+  <div class="overall-header">
+    <span>Общий прогресс</span>
+    <span id="totalCounter">0 / 25</span>
+  </div>
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="totalProgressBar"></div>
+  </div>
+</div>
+
+<div class="menu-list" id="menuList"></div>
+
+<div class="footer-note">
+  Чек-лист для канала <a href="https://t.me/+nZN47nsedi84MTdi" target="_blank">«Японские уравнения🪭📝»</a><br/>
+  Нажимай на 🔗 рядом с днём, чтобы открыть задание
+</div>
+
+~Altynay:
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  padding: 16px;
+  padding-bottom: 40px;
+}
+
+/* Баннер сверху */
+.banner {
+  background: linear-gradient(135deg, #2b2d42 0%, #4a4e69 100%);
+  border-radius: 18px;
+  padding: 22px 18px;
+  color: #fff;
+  text-align: center;
+  margin-bottom: 16px;
+  box-shadow: 0 6px 16px rgba(43, 45, 66, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.banner h1 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  letter-spacing: 0.3px;
+}
+
+.banner p {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+/* Общий прогресс */
+.overall-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+.overall-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.progress-bar-bg {
+  height: 8px;
+  background: #ebebf0;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  width: 0%;
+  border-radius: 99px;
+  transition: width 0.3s ease;
+}
+
+/* Карточки меню (главный экран) */
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.menu-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 15px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.menu-card:active {
+  transform: scale(0.98);
+}
+
+.menu-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.menu-icon {
+  font-size: 24px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-color);
+  border-radius: 10px;
+}
+
+.menu-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.menu-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.menu-counter {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-color);
+  padding: 5px 10px;
+  border-radius: 10px;
+}
+
+.menu-counter.done {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Внутренний экран списка дней */
+.detail-view {
+  display: none;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-main);
+  background: none;
+  border: none;
+  padding: 6px 0 14px 0;
+  cursor: pointer;
+}
+
+.detail-header {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+
+.detail-header h2 {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.detail-header p {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.day-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.day-item {
+  background: var(--card-bg);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow);
+}
+
+.day-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  cursor: pointer;
+}
+
+.checkbox {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 2px solid #c7c7cc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.day-item.checked .checkbox {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.day-item.checked .checkbox::after {
+  content: "✓";
+  color: #fff;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.day-badge {
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--bg-color);
+  color: var(--text-muted);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.day-title {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.day-item.checked .day-title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.link-btn {
+  text-decoration: none;
+  font-size: 18px;
+  padding: 6px 8px;
