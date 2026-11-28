@@ -55,7 +55,7 @@ body{background:#fff;color:#1d1d1f;padding:16px 16px 40px;font-size:14px;line-he
 
 <div id="v2" style="display:none">
   <div class="back" onclick="go('v1')">← Назад</div>
-  <div class="head"><h2>📝 Ежедневные уравнения</h2><p>Решайте по две страницы в день на время. После каждых 5 дней проходите тестирование недели.</p></div>
+  <div class="head"><h2>📝 Ежедневные уравнения</h2><p>Решайте по одному развороту в день на время. После каждых 5 дней проходите тестирование недели.</p></div>
   <div id="wList"></div>
 </div>
 
@@ -110,7 +110,7 @@ function renderWeeks(){
 
 function row(id,nm,pid){
   let ok=!!st[id];
-  return <div class="row ${ok?'on':''}"><div class="tleft" onclick="tog('${id}')"><div class="chk">${ok?'✓':''}</div><span class="nm">${nm}</span></div><a class="clip" target="_blank" href="https://t.me{CH}/${pid}">📎</a></div>;
+  return `<div class="row ${ok?'on':''}"><div class="tleft" onclick="tog('${id}')"><div class="chk">${ok?'✓':''}</div><span class="nm">${nm}</span></div><a class="clip" href="https://t.me{CH}/${pid}">📎</a></div>`;
 }
 
 function openPre(){
