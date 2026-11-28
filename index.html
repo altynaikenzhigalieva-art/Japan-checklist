@@ -24,7 +24,6 @@ body {
 }
 
 .cover {
-  position: relative;
   background: #f5f5f7;
   border-radius: 14px;
   padding: 24px 16px;
@@ -42,19 +41,6 @@ body {
 .cover p {
   font-size: 12px;
   color: #86868b;
-}
-
-.heart-btn {
-  position: absolute;
-  top: 10px;
-  right: 13px;
-  border: none;
-  background: transparent;
-  color: #781f2b;
-  font-size: 19px;
-  cursor: pointer;
-  padding: 3px 5px;
-  line-height: 1;
 }
 
 .card {
@@ -192,6 +178,7 @@ body {
   font-size: 16px;
   padding: 6px 8px;
   cursor: pointer;
+  color: inherit;
 }
 
 .div {
@@ -225,217 +212,18 @@ body {
   color: #6e6e73;
   text-decoration: none;
 }
-
-/* СТАТИСТИКА */
-
-.stats-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.stats-title .heart {
-  color: #781f2b;
-}
-
-.stat-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 9px;
-  margin-bottom: 20px;
-}
-
-.stat-box {
-  background: #f5f5f7;
-  border-radius: 12px;
-  padding: 14px;
-}
-
-.stat-number {
-  font-size: 25px;
-  font-weight: 650;
-  color: #781f2b;
-  margin-bottom: 3px;
-}
-
-.stat-label {
-  font-size: 11px;
-  color: #86868b;
-}
-
-.calendar {
-  background: #f5f5f7;
-  border-radius: 14px;
-  padding: 14px 12px;
-  margin-bottom: 14px;
-}
-
-.cal-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 17px;
-}
-
-.cal-month {
-  font-size: 15px;
-  font-weight: 650;
-}
-
-.cal-nav {
-  display: flex;
-  gap: 8px;
-}
-
-.cal-nav button {
-  border: none;
-  background: #fff;
-  border-radius: 8px;
-  width: 30px;
-  height: 30px;
-  font-size: 17px;
-  color: #6e6e73;
-  cursor: pointer;
-}
-
-.cal-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 5px 2px;
-}
-
-.weekday {
-  text-align: center;
-  font-size: 10px;
-  color: #929297;
-  padding-bottom: 8px;
-}
-
-.cal-day {
-  border: none;
-  background: transparent;
-  border-radius: 9px;
-  min-width: 0;
-  height: 37px;
-  position: relative;
-  font-size: 12px;
-  color: #333;
-  cursor: pointer;
-}
-
-.cal-day.has-task {
-  background: #ead8db;
-  color: #781f2b;
-  font-weight: 650;
-}
-
-.cal-day.selected {
-  background: #781f2b;
-  color: #fff;
-  font-weight: 650;
-}
-
-.cal-day.today:not(.selected) {
-  outline: 1px solid #781f2b;
-  outline-offset: -2px;
-}
-
-.cal-day .dot {
-  position: absolute;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #781f2b;
-  bottom: 3px;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.cal-day.selected .dot {
-  background: #fff;
-}
-
-.cal-day.empty {
-  pointer-events: none;
-}
-
-.legend {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 13px;
-  font-size: 11px;
-  color: #86868b;
-}
-
-.legend-dot {
-  width: 8px;
-  height: 8px;
-  background: #ead8db;
-  border-radius: 50%;
-}
-
-.day-details {
-  background: #f5f5f7;
-  border-radius: 12px;
-  padding: 14px;
-  margin-top: 14px;
-}
-
-.details-title {
-  font-size: 14px;
-  font-weight: 650;
-  margin-bottom: 10px;
-}
-
-.activity {
-  padding: 10px 0;
-  border-bottom: 1px solid #e8e8eb;
-  font-size: 13px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.activity:last-child {
-  border-bottom: none;
-}
-
-.activity-icon {
-  color: #798e6d;
-}
-
-.empty-text {
-  font-size: 12px;
-  color: #86868b;
-  padding: 5px 0;
-  line-height: 1.5;
-}
-
-.stats-note {
-  font-size: 11px;
-  color: #a1a1a6;
-  margin-top: 14px;
-  line-height: 1.5;
-}
 </style>
 </head>
 
 <body>
 
-<!-- ГЛАВНАЯ -->
+<!-- ГЛАВНАЯ СТРАНИЦА -->
 
 <div id="v1">
 
   <div class="cover">
-
-    <button class="heart-btn" onclick="openStats()" aria-label="Статистика">
-      ♥
-    </button>
-
     <h1>🪭 Японские уравнения</h1>
     <p>личный трекер тренировок · 60 дней</p>
-
   </div>
 
   <div class="card" id="cardPre" onclick="openPre()">
@@ -472,7 +260,7 @@ body {
 </div>
 
 
-<!-- НЕДЕЛИ -->
+<!-- СПИСОК НЕДЕЛЬ -->
 
 <div id="v2" style="display:none">
 
@@ -491,7 +279,7 @@ body {
 </div>
 
 
-<!-- ЗАДАНИЯ -->
+<!-- СТРАНИЦА ОТДЕЛЬНОЙ НЕДЕЛИ -->
 
 <div id="v3" style="display:none">
 
@@ -503,84 +291,6 @@ body {
   </div>
 
   <div id="dBody"></div>
-
-</div>
-
-
-<!-- СТАТИСТИКА -->
-
-<div id="v4" style="display:none">
-
-  <div class="back" onclick="go('v1')">← Назад</div>
-
-  <div class="head">
-    <h2 class="stats-title">
-      <span class="heart">♥</span>
-      Моя статистика
-    </h2>
-    <p>История твоих тренировок и прогресс за всё время.</p>
-  </div>
-
-  <div class="stat-grid">
-
-    <div class="stat-box">
-      <div class="stat-number" id="statTasks">0</div>
-      <div class="stat-label">Выполнено заданий</div>
-    </div>
-
-    <div class="stat-box">
-      <div class="stat-number" id="statDays">0</div>
-      <div class="stat-label">Активных дней</div>
-    </div>
-
-    <div class="stat-box">
-      <div class="stat-number" id="statWeeks">0</div>
-      <div class="stat-label">Активных недель</div>
-    </div>
-
-    <div class="stat-box">
-      <div class="stat-number" id="statTests">0</div>
-      <div class="stat-label">Пройденных тестов</div>
-    </div>
-
-  </div>
-
-  <div class="calendar">
-
-    <div class="cal-top">
-
-      <div class="cal-month" id="calMonth"></div>
-
-      <div class="cal-nav">
-        <button onclick="changeMonth(-1)">‹</button>
-        <button onclick="changeMonth(1)">›</button>
-      </div>
-
-    </div>
-
-    <div class="cal-grid" id="calGrid"></div>
-
-    <div class="legend">
-      <div class="legend-dot"></div>
-      Дни с выполненными заданиями
-    </div>
-
-  </div>
-
-  <div class="day-details">
-
-    <div class="details-title" id="selectedTitle">
-      Активность за день
-    </div>
-
-    <div id="selectedActivities"></div>
-
-  </div>
-
-  <div class="stats-note">
-    Дата фиксируется автоматически при отметке задания.
-    Если снять отметку, запись об активности за этот день удаляется.
-  </div>
 
 </div>
 
@@ -602,11 +312,13 @@ if (tg) {
 
 
 // ====================================
-// КАНАЛ
+// НАСТРОЙКИ КАНАЛА
 // ====================================
 
+// ID приватного канала из твоей ссылки
 var CHANNEL_ID = "4465378250";
 
+// Пригласительная ссылка
 var INVITE_LINK = "https://t.me/+nZN47nsedi84MTdi";
 
 
@@ -614,7 +326,11 @@ var INVITE_LINK = "https://t.me/+nZN47nsedi84MTdi";
 // ССЫЛКИ НА ЗАДАНИЯ
 // ====================================
 
+// Предварительная проверка
 var PRE_POST = "29";
+
+// Ссылки на дни 1–60.
+// Нули означают, что ссылка пока не добавлена.
 
 var DP = [
   "5","8","11","13","14",
@@ -631,6 +347,8 @@ var DP = [
   "0","0","0","0","0"
 ];
 
+// Ссылки на тесты Week 1–12
+
 var WP = [
   "16","38","59","75",
   "0","0","0","0",
@@ -639,11 +357,10 @@ var WP = [
 
 
 // ====================================
-// СОСТОЯНИЕ И ХРАНИЛИЩЕ
+// СОХРАНЕНИЕ ПРОГРЕССА
 // ====================================
 
 var st = {};
-var stDates = {};
 
 try {
   st = JSON.parse(localStorage.getItem("jp_kh") || "{}");
@@ -651,65 +368,8 @@ try {
   st = {};
 }
 
-try {
-  stDates = JSON.parse(localStorage.getItem("jp_kh_dates") || "{}");
-} catch(e) {
-  stDates = {};
-}
-
 var mode = "pre";
 var wIdx = 0;
-
-var now = new Date();
-
-var calYear = now.getFullYear();
-var calMonth = now.getMonth();
-
-var selectedDate = dateKey(now);
-
-
-// ====================================
-// ДАТЫ
-// ====================================
-
-function dateKey(date) {
-
-  var y = date.getFullYear();
-  var m = String(date.getMonth() + 1).padStart(2, "0");
-  var d = String(date.getDate()).padStart(2, "0");
-
-  return y + "-" + m + "-" + d;
-
-}
-
-
-function formatDate(key) {
-
-  var parts = key.split("-");
-
-  var date = new Date(
-    Number(parts[0]),
-    Number(parts[1]) - 1,
-    Number(parts[2])
-  );
-
-  return date.toLocaleDateString("ru-RU", {
-    day: "numeric",
-    month: "long",
-    year: "numeric"
-  });
-
-}
-
-
-function saveState() {
-
-  try {
-    localStorage.setItem("jp_kh", JSON.stringify(st));
-    localStorage.setItem("jp_kh_dates", JSON.stringify(stDates));
-  } catch(e) {}
-
-}
 
 
 // ====================================
@@ -718,7 +378,7 @@ function saveState() {
 
 function go(id) {
 
-  var views = ["v1", "v2", "v3", "v4"];
+  var views = ["v1", "v2", "v3"];
 
   for (var i = 0; i < views.length; i++) {
 
@@ -728,8 +388,8 @@ function go(id) {
   }
 
   if (id === "v1") renderHome();
+
   if (id === "v2") renderWeeks();
-  if (id === "v4") renderStats();
 
   window.scrollTo(0, 0);
 
@@ -737,7 +397,7 @@ function go(id) {
 
 
 // ====================================
-// ГЛАВНАЯ
+// ГЛАВНАЯ СТРАНИЦА
 // ====================================
 
 function renderHome() {
@@ -747,6 +407,7 @@ function renderHome() {
   var ep = document.getElementById("cPre");
 
   ep.innerText = p + "/1";
+
   ep.className = "cnt" + (p ? " done" : "");
 
   document.getElementById("cardPre").className =
@@ -766,6 +427,7 @@ function renderHome() {
   var ea = document.getElementById("cAll");
 
   ea.innerText = d + "/72";
+
   ea.className = "cnt" + (d === 72 ? " done" : "");
 
   document.getElementById("cardAll").className =
@@ -775,7 +437,7 @@ function renderHome() {
 
 
 // ====================================
-// НЕДЕЛИ
+// СПИСОК 12 НЕДЕЛЬ
 // ====================================
 
 function renderWeeks() {
@@ -794,19 +456,19 @@ function renderWeeks() {
 
     if (st["w" + (w + 1)]) done++;
 
-    var ok = done === 6;
+    var ok = (done === 6);
 
     h +=
-      '<div class="card ' + (ok ? "all-done" : "") +
+      '<div class="card ' + (ok ? 'all-done' : '') +
       '" onclick="openW(' + w + ')">' +
 
       '<div>' +
-      '<div class="title">📝 Day ' + s + "–" + e + '</div>' +
+      '<div class="title">📝 Day ' + s + '–' + e + '</div>' +
       '<div class="sub">Неделя ' + (w + 1) +
       ' + тест Week ' + (w + 1) + '</div>' +
       '</div>' +
 
-      '<div class="cnt ' + (ok ? "done" : "") + '">' +
+      '<div class="cnt ' + (ok ? 'done' : '') + '">' +
       done + '/6</div>' +
 
       '</div>';
@@ -819,7 +481,7 @@ function renderWeeks() {
 
 
 // ====================================
-// СТРОКА ЗАДАНИЯ
+// СТРОКА ОТДЕЛЬНОГО ЗАДАНИЯ
 // ====================================
 
 function row(id, nm, pid) {
@@ -828,18 +490,18 @@ function row(id, nm, pid) {
 
   return (
 
-    '<div class="row ' + (ok ? "on" : "") + '">' +
+    '<div class="row ' + (ok ? 'on' : '') + '">' +
 
-    '<div class="tleft" onclick="tog(\'' + id + '\')">' +
+      '<div class="tleft" onclick="tog(\'' + id + '\')">' +
 
-    '<div class="chk">' + (ok ? "✓" : "") + '</div>' +
+        '<div class="chk">' + (ok ? '✓' : '') + '</div>' +
 
-    '<span class="nm">' + nm + '</span>' +
+        '<span class="nm">' + nm + '</span>' +
 
-    '</div>' +
+      '</div>' +
 
-    '<button class="clip" type="button" onclick="openPost(\'' +
-    pid + '\')">📎</button>' +
+      '<button class="clip" type="button" ' +
+      'onclick="openPost(\'' + pid + '\')">📎</button>' +
 
     '</div>'
 
@@ -849,7 +511,7 @@ function row(id, nm, pid) {
 
 
 // ====================================
-// ПРЕДВАРИТЕЛЬНЫЙ ТЕСТ
+// ПРЕДВАРИТЕЛЬНАЯ ПРОВЕРКА
 // ====================================
 
 function openPre() {
@@ -880,6 +542,7 @@ function openPre() {
 function openW(w) {
 
   mode = "w";
+
   wIdx = w;
 
   var s = w * 5 + 1;
@@ -900,11 +563,16 @@ function openW(w) {
 
   for (var d = s; d <= e; d++) {
 
-    h += row("d" + d, "День " + d, DP[d - 1]);
+    h += row(
+      "d" + d,
+      "День " + d,
+      DP[d - 1]
+    );
 
   }
 
-  h += '<div class="div">Week ' + wn + ' · Тестирование</div>';
+  h +=
+    '<div class="div">Week ' + wn + ' · Тестирование</div>';
 
   h += row(
     "w" + wn,
@@ -913,9 +581,10 @@ function openW(w) {
   );
 
   h +=
-    '<div class="note">💡 Выполняйте тестирование Week ' +
-    wn + ' после ' + e +
-    '-го дня занятий, чтобы оценить прогресс.</div>';
+    '<div class="note">' +
+    '💡 Выполняйте тестирование Week ' + wn +
+    ' после ' + e + '-го дня занятий, чтобы оценить прогресс.' +
+    '</div>';
 
   document.getElementById("dBody").innerHTML = h;
 
@@ -925,28 +594,16 @@ function openW(w) {
 
 
 // ====================================
-// ОТМЕТКА ЗАДАНИЯ
+// ОТМЕТКА ВЫПОЛНЕННОГО ЗАДАНИЯ
 // ====================================
 
 function tog(id) {
 
   st[id] = !st[id];
 
-  if (st[id]) {
-
-    // Записываем текущую дату при выполнении
-
-    stDates[id] = dateKey(new Date());
-
-  } else {
-
-    // Удаляем дату при снятии галочки
-
-    delete stDates[id];
-
-  }
-
-  saveState();
+  try {
+    localStorage.setItem("jp_kh", JSON.stringify(st));
+  } catch(e) {}
 
   if (mode === "pre") {
     openPre();
@@ -958,10 +615,12 @@ function tog(id) {
 
 
 // ====================================
-// TELEGRAM ССЫЛКИ
+// ОТКРЫТИЕ СООБЩЕНИЯ TELEGRAM
 // ====================================
 
 function openPost(pid) {
+
+  // Проверяем наличие ссылки
 
   if (!pid || pid === "0") {
 
@@ -971,17 +630,28 @@ function openPost(pid) {
 
   }
 
+  // Формируем ссылку на конкретное сообщение
+  // приватного Telegram-канала
+
   var url = "https://t.me/c/" + CHANNEL_ID + "/" + pid;
+
+  // Открываем через Telegram Web App
 
   if (tg && tg.openTelegramLink) {
 
     try {
+
       tg.openTelegramLink(url);
+
     } catch(e) {
+
       window.open(url, "_blank");
+
     }
 
   } else {
+
+    // Открытие в обычном браузере
 
     window.open(url, "_blank");
 
@@ -991,284 +661,7 @@ function openPost(pid) {
 
 
 // ====================================
-// ОТКРЫТИЕ СТАТИСТИКИ
-// ====================================
-
-function openStats() {
-
-  var today = new Date();
-
-  calYear = today.getFullYear();
-  calMonth = today.getMonth();
-
-  selectedDate = dateKey(today);
-
-  go("v4");
-
-}
-
-
-// ====================================
-// НАЗВАНИЯ ЗАДАНИЙ
-// ====================================
-
-function taskName(id) {
-
-  if (id === "pre") {
-    return "Предварительная проверка";
-  }
-
-  if (id.charAt(0) === "d") {
-    return "День " + id.substring(1);
-  }
-
-  if (id.charAt(0) === "w") {
-    return "Тест Week " + id.substring(1);
-  }
-
-  return "Задание";
-
-}
-
-
-// ====================================
-// ПОДСЧЁТ СТАТИСТИКИ
-// ====================================
-
-function renderStats() {
-
-  var tasks = 0;
-  var tests = 0;
-  var weeks = {};
-
-  if (st["pre"]) {
-    tasks++;
-    tests++;
-  }
-
-  for (var i = 1; i <= 60; i++) {
-
-    if (st["d" + i]) {
-
-      tasks++;
-
-      var week = Math.ceil(i / 5);
-      weeks[week] = true;
-
-    }
-
-  }
-
-  for (var j = 1; j <= 12; j++) {
-
-    if (st["w" + j]) {
-
-      tasks++;
-      tests++;
-      weeks[j] = true;
-
-    }
-
-  }
-
-  var activeDates = {};
-
-  Object.keys(stDates).forEach(function(id) {
-
-    if (st[id] && stDates[id]) {
-      activeDates[stDates[id]] = true;
-    }
-
-  });
-
-  document.getElementById("statTasks").innerText = tasks;
-
-  document.getElementById("statDays").innerText =
-    Object.keys(activeDates).length;
-
-  document.getElementById("statWeeks").innerText =
-    Object.keys(weeks).length;
-
-  document.getElementById("statTests").innerText = tests;
-
-  renderCalendar();
-
-}
-
-
-// ====================================
-// КАЛЕНДАРЬ
-// ====================================
-
-function renderCalendar() {
-
-  var monthDate = new Date(calYear, calMonth, 1);
-
-  var monthName = monthDate.toLocaleDateString("ru-RU", {
-    month: "long",
-    year: "numeric"
-  });
-
-  document.getElementById("calMonth").innerText =
-    monthName.charAt(0).toUpperCase() + monthName.slice(1);
-
-  var html = "";
-
-  var weekdays = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
-
-  weekdays.forEach(function(day) {
-
-    html += '<div class="weekday">' + day + '</div>';
-
-  });
-
-  var firstDay = monthDate.getDay();
-
-  // Понедельник = первый день недели
-
-  var offset = (firstDay + 6) % 7;
-
-  for (var x = 0; x < offset; x++) {
-
-    html += '<div class="cal-day empty"></div>';
-
-  }
-
-  var daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-
-  var todayKey = dateKey(new Date());
-
-  for (var d = 1; d <= daysInMonth; d++) {
-
-    var key = dateKey(new Date(calYear, calMonth, d));
-
-    var hasTask = Object.keys(stDates).some(function(id) {
-
-      return st[id] && stDates[id] === key;
-
-    });
-
-    var selected = key === selectedDate;
-    var today = key === todayKey;
-
-    var classes = "cal-day";
-
-    if (hasTask) classes += " has-task";
-    if (selected) classes += " selected";
-    if (today) classes += " today";
-
-    html +=
-
-      '<button type="button" class="' + classes +
-      '" onclick="selectDate(\'' + key + '\')">' +
-
-      d +
-
-      (hasTask ? '<span class="dot"></span>' : '') +
-
-      '</button>';
-
-  }
-
-  document.getElementById("calGrid").innerHTML = html;
-
-  renderSelectedDay();
-
-}
-
-
-// ====================================
-// ВЫБОР МЕСЯЦА
-// ====================================
-
-function changeMonth(delta) {
-
-  calMonth += delta;
-
-  if (calMonth < 0) {
-    calMonth = 11;
-    calYear--;
-  }
-
-  if (calMonth > 11) {
-    calMonth = 0;
-    calYear++;
-  }
-
-  selectedDate = dateKey(new Date(calYear, calMonth, 1));
-
-  renderCalendar();
-
-}
-
-
-// ====================================
-// ВЫБОР ДНЯ
-// ====================================
-
-function selectDate(key) {
-
-  selectedDate = key;
-
-  renderCalendar();
-
-}
-
-
-// ====================================
-// АКТИВНОСТЬ ЗА ВЫБРАННЫЙ ДЕНЬ
-// ====================================
-
-function renderSelectedDay() {
-
-  document.getElementById("selectedTitle").innerText =
-    formatDate(selectedDate);
-
-  var activities = [];
-
-  Object.keys(stDates).forEach(function(id) {
-
-    if (st[id] && stDates[id] === selectedDate) {
-
-      activities.push(taskName(id));
-
-    }
-
-  });
-
-  var container = document.getElementById("selectedActivities");
-
-  if (activities.length === 0) {
-
-    container.innerHTML =
-      '<div class="empty-text">' +
-      'В этот день пока нет выполненных заданий. ' +
-      'Отметь задание галочкой, и оно появится здесь.' +
-      '</div>';
-
-    return;
-
-  }
-
-  var html = "";
-
-  activities.forEach(function(name) {
-
-    html +=
-      '<div class="activity">' +
-      '<span class="activity-icon">✓</span>' +
-      '<span>' + name + '</span>' +
-      '</div>';
-
-  });
-
-  container.innerHTML = html;
-
-}
-
-
-// ====================================
-// ЗАПУСК
+// ЗАПУСК ПРИЛОЖЕНИЯ
 // ====================================
 
 renderHome();
