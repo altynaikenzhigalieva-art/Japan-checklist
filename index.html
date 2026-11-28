@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Японские уравнения</title>
+<script src="https://telegram.org"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:#fff;color:#1d1d1f;padding:16px 16px 40px;font-size:14px;line-height:1.4}
@@ -11,7 +12,6 @@ body{background:#fff;color:#1d1d1f;padding:16px 16px 40px;font-size:14px;line-he
 .cover h1{font-size:18px;font-weight:600;margin-bottom:4px}
 .cover p{font-size:12px;color:#86868b}
 .card{background:#f5f5f7;border-radius:12px;padding:13px 14px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:background .2s}
-.card:active{opacity:.85}
 .card.all-done{background:#edf2ea;border:1px solid #dce5d6}
 .left{display:flex;align-items:center;gap:12px}
 .ico{font-size:20px;width:26px;text-align:center}
@@ -27,11 +27,11 @@ body{background:#fff;color:#1d1d1f;padding:16px 16px 40px;font-size:14px;line-he
 .head p{font-size:12.5px;color:#6e6e73;line-height:1.45}
 .row{display:flex;align-items:center;justify-content:space-between;padding:11px 4px;border-bottom:1px solid #f2f2f4}
 .tleft{display:flex;align-items:center;gap:11px;flex:1;cursor:pointer}
-.chk{width:19px;height:19px;border-radius:50%;border:1.5px solid #c7c7cc;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.15s}
+.chk{width:19px;height:19px;border-radius:50%;border:1.5px solid #c7c7cc;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .on .chk{background:#798e6d;border-color:#798e6d;color:#fff;font-size:11px}
 .nm{font-size:14px;color:#1d1d1f}
 .on .nm{color:#6e8264;text-decoration:line-through;text-decoration-color:#798e6d}
-.clip{text-decoration:none;font-size:16px;padding:6px 8px;display:inline-flex;align-items:center;justify-content:center;position:relative;z-index:5}
+.clip{background:none;border:none;font-size:16px;padding:6px 8px;cursor:pointer}
 .div{font-size:11.5px;font-weight:600;color:#86868b;text-transform:uppercase;letter-spacing:.5px;margin:18px 0 6px;padding-left:4px}
 .note{background:#f6f8f5;border-radius:10px;padding:10px 12px;font-size:12px;color:#5c6e53;margin-top:10px}
 .foot{text-align:center;font-size:11px;color:#a1a1a6;margin-top:28px;line-height:1.5}
@@ -66,81 +66,106 @@ body{background:#fff;color:#1d1d1f;padding:16px 16px 40px;font-size:14px;line-he
 </div>
 
 <script>
-const CH="4465378250";
-const PRE_POST="29";
-const DP="5,8,11,13,14,20,21,31,35,36,42,44,46,49,55,62,64,68,70,73,79,81,0,0".split(",");
-const WP="16,38,59,75,0,0".split(",");
+var tg = window.Telegram && window.Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
 
-let st={};
-try{st=JSON.parse(localStorage.getItem("jp_kh")||"{}");}catch(e){}
-let mode="pre",wIdx=0;
+var PRE_POST = "29";
+var DP = "5,8,11,13,14,20,21,31,35,36,42,44,46,49,55,62,64,68,70,73,79,81,0,0".split(",");
+var WP = "16,38,59,75,0,0".split(",");
 
-function go(id){
-  ["v1","v2","v3"].forEach(x=>document.getElementById(x).style.display=x===id?"block":"none");
-  if(id==="v1")renderHome();
-  if(id==="v2")renderWeeks();
-  window.scrollTo(0,0);
-}
+var st = {};
+try { st = JSON.parse(localStorage.getItem("jp_kh") || "{}"); } catch(e) {}
+var mode = "pre", wIdx = 0;
 
-function renderHome(){
-  let p=st["pre"]?1:0;
-  let ep=document.getElementById("cPre");
-  ep.innerText=p+"/1"; ep.className="cnt"+(p?" done":"");
-  document.getElementById("cardPre").className="card"+(p?" all-done":"");
-
-  let d=0;
-  for(let i=1;i<=60;i++)if(st["d"+i])d++;
-  for(let i=1;i<=12;i++)if(st["w"+i])d++;
-  let ea=document.getElementById("cAll");
-  ea.innerText=d+"/72"; ea.className="cnt"+(d===72?" done":"");
-  document.getElementById("cardAll").className="card"+(d===72?" all-done":"");
-}
-
-function renderWeeks(){
-  let h="";
-  for(let w=0;w<12;w++){
-    let s=w*5+1,e=s+4,done=0;
-    for(let d=s;d<=e;d++)if(st["d"+d])done++;
-    if(st["w"+(w+1)])done++;
-    let ok=done===6;
-    h+=`<div class="card ${ok?'all-done':''}" onclick="openW(${w})"><div><div class="title">📝 Day ${s}–${e}</div><div class="sub">Неделя ${w+1} + тест Week ${w+1}</div></div><div class="cnt ${ok?'done':''}">${done}/6</div></div>`;
+function go(id) {
+  var views = ["v1", "v2", "v3"];
+  for (var i = 0; i < views.length; i++) {
+    document.getElementById(views[i]).style.display = (views[i] === id ? "block" : "none");
   }
-  document.getElementById("wList").innerHTML=h;
+  if (id === "v1") renderHome();
+  if (id === "v2") renderWeeks();
+  window.scrollTo(0, 0);
 }
 
-function row(id,nm,pid){
-  let ok=!!st[id];
-  return `<div class="row ${ok?'on':''}"><div class="tleft" onclick="tog('${id}')"><div class="chk">${ok?'✓':''}</div><span class="nm">${nm}</span></div><a class="clip" href="https://t.me{CH}/${pid}">📎</a></div>`;
+function renderHome() {
+  var p = st["pre"] ? 1 : 0;
+  var ep = document.getElementById("cPre");
+  ep.innerText = p + "/1";
+  ep.className = "cnt" + (p ? " done" : "");
+  document.getElementById("cardPre").className = "card" + (p ? " all-done" : "");
+
+  var d = 0;
+  for (var i = 1; i <= 60; i++) if (st["d" + i]) d++;
+  for (var j = 1; j <= 12; j++) if (st["w" + j]) d++;
+  var ea = document.getElementById("cAll");
+  ea.innerText = d + "/72";
+  ea.className = "cnt" + (d === 72 ? " done" : "");
+  document.getElementById("cardAll").className = "card" + (d === 72 ? " all-done" : "");
 }
 
-function openPre(){
-  mode="pre";
-  document.getElementById("bBack").onclick=()=>go("v1");
-  document.getElementById("dTitle").innerText="💌 Предварительная проверка";
-  document.getElementById("dDesc").innerText="Пройдите этот тест до начала 1-го дня, чтобы зафиксировать исходную скорость решения.";
-  document.getElementById("dBody").innerHTML=row("pre","Предварительная проверка",PRE_POST);
+function renderWeeks() {
+  var h = "";
+  for (var w = 0; w < 12; w++) {
+    var s = w * 5 + 1, e = s + 4, done = 0;
+    for (var d = s; d <= e; d++) if (st["d" + d]) done++;
+    if (st["w" + (w + 1)]) done++;
+    var ok = (done === 6);
+    h += '<div class="card ' + (ok ? 'all-done' : '') + '" onclick="openW(' + w + ')">' +
+         '<div><div class="title">📝 Day ' + s + '–' + e + '</div>' +
+         '<div class="sub">Неделя ' + (w + 1) + ' + тест Week ' + (w + 1) + '</div></div>' +
+         '<div class="cnt ' + (ok ? 'done' : '') + '">' + done + '/6</div></div>';
+  }
+  document.getElementById("wList").innerHTML = h;
+}
+
+function row(id, nm, pid) {
+  var ok = !!st[id];
+  return '<div class="row ' + (ok ? 'on' : '') + '">' +
+         '<div class="tleft" onclick="tog(\'' + id + '\')">' +
+         '<div class="chk">' + (ok ? '✓' : '') + '</div>' +
+         '<span class="nm">' + nm + '</span></div>' +
+         '<button class="clip" onclick="openPost(\'' + pid + '\')">📎</button></div>';
+}
+
+function openPre() {
+  mode = "pre";
+  document.getElementById("bBack").onclick = function() { go("v1"); };
+  document.getElementById("dTitle").innerText = "💌 Предварительная проверка";
+  document.getElementById("dDesc").innerText = "Пройдите этот тест до начала 1-го дня, чтобы зафиксировать исходную скорость решения.";
+  document.getElementById("dBody").innerHTML = row("pre", "Предварительная проверка", PRE_POST);
   go("v3");
 }
 
-function openW(w){
-  mode="w"; wIdx=w;
-  let s=w*5+1,e=s+4,wn=w+1;
-  document.getElementById("bBack").onclick=()=>go("v2");
-  document.getElementById("dTitle").innerText=`📝 Day ${s}–${e}`;
-  document.getElementById("dDesc").innerText=`Засекайте время при решении каждого дня. После завершения ${e}-го дня перейдите к тесту Week ${wn}.`;
-  let h="";
-  for(let d=s;d<=e;d++)h+=row("d"+d,"День "+d,DP[d-1]||"2");
-  h+=`<div class="div">Week ${wn} · Тестирование</div>`;
-  h+=row("w"+wn,`Оценка работы префронтальной коры`,WP[w]||"2");
-  h+=`<div class="note">💡 Выполняйте тестирование Week ${wn} после ${e}-го дня занятий, чтобы оценить прогресс.</div>`;
-  document.getElementById("dBody").innerHTML=h;
+function openW(w) {
+  mode = "w"; wIdx = w;
+  var s = w * 5 + 1, e = s + 4, wn = w + 1;
+  document.getElementById("bBack").onclick = function() { go("v2"); };
+  document.getElementById("dTitle").innerText = "📝 Day " + s + "–" + e;
+  document.getElementById("dDesc").innerText = "Засекайте время при решении каждого дня. После завершения " + e + "-го дня перейдите к тесту Week " + wn + ".";
+  var h = "";
+  for (var d = s; d <= e; d++) {
+    h += row("d" + d, "День " + d, DP[d - 1] || "2");
+  }
+  h += '<div class="div">Week ' + wn + ' · Тестирование</div>';
+  h += row("w" + wn, "Оценка работы префронтальной коры", WP[w] || "2");
+  h += '<div class="note">💡 Выполняйте тестирование Week ' + wn + ' после ' + e + '-го дня занятий, чтобы оценить прогресс.</div>';
+  document.getElementById("dBody").innerHTML = h;
   go("v3");
 }
 
-function tog(id){
-  st[id]=!st[id];
-  try{localStorage.setItem("jp_kh",JSON.stringify(st));}catch(e){}
-  if(mode==="pre")openPre();else openW(wIdx);
+function tog(id) {
+  st[id] = !st[id];
+  try { localStorage.setItem("jp_kh", JSON.stringify(st)); } catch(e) {}
+  if (mode === "pre") openPre(); else openW(wIdx);
+}
+
+function openPost(pid) {
+  var url = "https://t.me" + pid;
+  if (tg && tg.openTelegramLink) {
+    tg.openTelegramLink(url);
+  } else {
+    window.location.href = url;
+  }
 }
 
 renderHome();
