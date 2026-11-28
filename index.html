@@ -4,180 +4,145 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Японские уравнения</title>
-<script src="https://telegram.org"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:#fff;color:#1d1d1f;padding:16px 16px 40px;font-size:14px;line-height:1.4}
 .cover{background:#f5f5f7;border-radius:14px;padding:24px 16px;text-align:center;margin-bottom:16px;border:1px solid #ececef}
-.cover h1{font-size:18px;font-weight:600;letter-spacing:-0.2px;margin-bottom:4px}
+.cover h1{font-size:18px;font-weight:600;margin-bottom:4px}
 .cover p{font-size:12px;color:#86868b}
-.item-card{background:#f5f5f7;border-radius:12px;padding:13px 14px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
-.item-card:active{background:#ebebef}
+.card{background:#f5f5f7;border-radius:12px;padding:13px 14px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.card:active{background:#ebebef}
 .left{display:flex;align-items:center;gap:12px}
-.ico{font-size:20px;width:28px;text-align:center;flex-shrink:0}
-.title{font-size:14px;font-weight:600;color:#1d1d1f}
+.ico{font-size:20px;width:28px;text-align:center}
+.title{font-size:14px;font-weight:600}
 .sub{font-size:12px;color:#86868b;margin-top:1px}
-.cnt{font-size:13px;color:#86868b;font-weight:500;flex-shrink:0}
+.cnt{font-size:13px;color:#86868b;font-weight:500}
 .cnt.done{color:#1d1d1f;font-weight:600}
 .back{display:inline-block;font-size:13px;color:#86868b;padding:4px 0 14px;cursor:pointer}
-.sec-head{margin-bottom:14px}
-.sec-head h2{font-size:17px;font-weight:700;margin-bottom:6px}
-.sec-head p{font-size:12.5px;color:#6e6e73;line-height:1.45}
-.task-row{display:flex;align-items:center;justify-content:space-between;padding:10px 4px;border-bottom:1px solid #f2f2f4}
-.task-left{display:flex;align-items:center;gap:10px;flex:1;cursor:pointer}
-.circle{width:18px;height:18px;border-radius:50%;border:1.5px solid #c7c7cc;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.15s}
-.checked .circle{background:#1d1d1f;border-color:#1d1d1f;color:#fff;font-size:11px}
-.badge{background:#f2f2f5;color:#6e6e73;font-size:11px;font-weight:600;padding:2px 6px;border-radius:5px;letter-spacing:0.3px;flex-shrink:0}
-.t-name{font-size:13.5px;color:#1d1d1f}
-.checked .t-name{color:#a1a1a6;text-decoration:line-through}
-.clip{background:none;border:none;font-size:15px;padding:4px 6px;cursor:pointer;opacity:0.75}
-.divider{font-size:11.5px;font-weight:600;color:#86868b;text-transform:uppercase;letter-spacing:0.5px;margin:18px 0 6px;padding-left:4px}
-.note-box{background:#f9f9fb;border-radius:10px;padding:10px 12px;font-size:12px;color:#6e6e73;margin-top:8px;line-height:1.4}
+.head{margin-bottom:14px}
+.head h2{font-size:17px;font-weight:700;margin-bottom:6px}
+.head p{font-size:12.5px;color:#6e6e73;line-height:1.45}
+.row{display:flex;align-items:center;justify-content:space-between;padding:10px 4px;border-bottom:1px solid #f2f2f4}
+.tleft{display:flex;align-items:center;gap:10px;flex:1;cursor:pointer}
+.chk{width:18px;height:18px;border-radius:50%;border:1.5px solid #c7c7cc;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.on .chk{background:#1d1d1f;border-color:#1d1d1f;color:#fff;font-size:11px}
+.bdg{background:#f2f2f5;color:#6e6e73;font-size:11px;font-weight:600;padding:2px 6px;border-radius:5px}
+.on .nm{color:#a1a1a6;text-decoration:line-through}
+.clip{text-decoration:none;font-size:15px;padding:4px 6px;opacity:.75}
+.div{font-size:11.5px;font-weight:600;color:#86868b;text-transform:uppercase;letter-spacing:.5px;margin:18px 0 6px;padding-left:4px}
+.note{background:#f9f9fb;border-radius:10px;padding:10px 12px;font-size:12px;color:#6e6e73;margin-top:8px}
 .foot{text-align:center;font-size:11px;color:#a1a1a6;margin-top:28px;line-height:1.5}
-.foot a{color:#6e6e73;text-decoration:underline}
+.foot a{color:#6e6e73}
 </style>
 </head>
 <body>
 
-<div id="vHome">
-  <div class="cover">
-    <h1>Японские уравнения 🪭📝</h1>
-    <p>личный трекер тренировок · 60 дней</p>
+<div id="v1">
+  <div class="cover"><h1>Японские уравнения 🪭📝</h1><p>личный трекер тренировок · 60 дней</p></div>
+  <div class="card" onclick="openPre()">
+    <div class="left"><div class="ico">💌</div><div><div class="title">Предварительная проверка</div><div class="sub">Стартовый замер скорости</div></div></div>
+    <div class="cnt" id="cPre">0/1</div>
   </div>
-
-  <div class="item-card" id="btnPre">
-    <div class="left">
-      <div class="ico">💌</div>
-      <div>
-        <div class="title">Предварительная проверка</div>
-        <div class="sub">Стартовый замер скорости</div>
-      </div>
-    </div>
-    <div class="cnt" id="cntPre">0/1</div>
+  <div class="card" onclick="go('v2')">
+    <div class="left"><div class="ico">📝</div><div><div class="title">Ежедневные уравнения</div><div class="sub">Day 1–60 и тесты Week 1–12</div></div></div>
+    <div class="cnt" id="cAll">0/72</div>
   </div>
-
-  <div class="item-card" id="btnWeeks">
-    <div class="left">
-      <div class="ico">📝</div>
-      <div>
-        <div class="title">Ежедневные уравнения</div>
-        <div class="sub">Day 1–60 и тесты Week 1–12</div>
-      </div>
-    </div>
-    <div class="cnt" id="cntAll">0/72</div>
-  </div>
-
-  <div class="foot">
-    Чек-лист канала <a href="https://t.me" target="_blank">«Японские уравнения🪭📝»</a><br>
-    Нажмите на 📎 справа от дня, чтобы перейти к заданию
-  </div>
+  <div class="foot">Чек-лист канала <a href="https://t.me" target="_blank">«Японские уравнения🪭📝»</a><br>Нажмите на 📎 справа от дня, чтобы перейти к заданию</div>
 </div>
 
-<div id="vWeeks" style="display:none">
-  <div class="back" id="backFromWeeks">← Назад</div>
-  <div class="sec-head">
-    <h2>Ежедневные уравнения 📝</h2>
-    <p>Решайте по одному развороту в день на время. После каждых 5 дней проходите тестирование недели.</p>
-  </div>
-  <div id="weeksList"></div>
+<div id="v2" style="display:none">
+  <div class="back" onclick="go('v1')">← Назад</div>
+  <div class="head"><h2>Ежедневные уравнения 📝</h2><p>Решайте по одному развороту в день на время. После каждых 5 дней проходите тестирование недели.</p></div>
+  <div id="wList"></div>
 </div>
 
-<div id="vDetail" style="display:none">
-  <div class="back" id="detailBack">← Назад</div>
-  <div class="sec-head">
-    <h2 id="detTitle"></h2>
-    <p id="detDesc"></p>
-  </div>
-  <div id="detBody"></div>
+<div id="v3" style="display:none">
+  <div class="back" id="bBack">← Назад</div>
+  <div class="head"><h2 id="dTitle"></h2><p id="dDesc"></p></div>
+  <div id="dBody"></div>
 </div>
 
 <script>
-const tg = window.Telegram && window.Telegram.WebApp;
-if (tg) { tg.ready(); tg.expand(); }
-const CH = "4465378250";
+const CH="4465378250";
+// Стартовый пост для Предварительной проверки:
+const PRE_POST=3;
+// Номера постов для Дней 1..60 (по порядку, можно заменить на свои):
+const D_POSTS=[
+  4,5,6,7,8, 10,11,12,13,14, 16,17,18,19,20, 22,23,24,25,26,
+  28,29,30,31,32, 34,35,36,37,38, 40,41,42,43,44, 46,47,48,49,50,
+  52,53,54,55,56, 58,59,60,61,62, 64,65,66,67,68, 70,71,72,73,74
+];
+// Номера постов для Тестов Week 1..12:
+const W_POSTS=[9,15,21,27,33,39,45,51,57,63,69,75];
 
-const PRE = { id: "pre", badge: "START", name: "Предварительная проверка", post: 3 };
+let st=JSON.parse(localStorage.getItem("jp_m2")||"{}");
+let mode="pre",wIdx=0;
 
-const W = [
-  { title: "Day 1–5 📝", sub: "Неделя 1", num: 1, after: 5, days: [
-    { id: "d1", badge: "DAY 01", name: "День 1", post: 4 },
-    { id: "d2", badge: "DAY 02", name: "День 2", post: 5 },
-    { id: "d3", badge: "DAY 03", name: "День 3", post: 6 },
-    { id: "d4", badge: "DAY 04", name: "День 4", post: 7 },
-    { id: "d5", badge: "DAY 05", name: "День 5", post: 8 }
-  ], test: { id: "w1", name: "Week 1 · Оценка работы префронтальной коры", post: 9 } },
-  { title: "Day 6–10 📝", sub: "Неделя 2", num: 2, after: 10, days: [
-    { id: "d6", badge: "DAY 06", name: "День 6", post: 10 },
-    { id: "d7", badge: "DAY 07", name: "День 7", post: 11 },
-    { id: "d8", badge: "DAY 08", name: "День 8", post: 12 },
-    { id: "d9", badge: "DAY 09", name: "День 9", post: 13 },
-    { id: "d10", badge: "DAY 10", name: "День 10", post: 14 }
-  ], test: { id: "w2", name: "Week 2 · Оценка работы префронтальной коры", post: 15 } },
-  { title: "Day 11–15 📝", sub: "Неделя 3", num: 3, after: 15, days: [
-    { id: "d11", badge: "DAY 11", name: "День 11", post: 16 },
-    { id: "d12", badge: "DAY 12", name: "День 12", post: 17 },
-    { id: "d13", badge: "DAY 13", name: "День 13", post: 18 },
-    { id: "d14", badge: "DAY 14", name: "День 14", post: 19 },
-    { id: "d15", badge: "DAY 15", name: "День 15", post: 20 }
-  ], test: { id: "w3", name: "Week 3 · Оценка работы префронтальной коры", post: 21 } },
-  { title: "Day 16–20 📝", sub: "Неделя 4", num: 4, after: 20, days: [
-    { id: "d16", badge: "DAY 16", name: "День 16", post: 22 },
-    { id: "d17", badge: "DAY 17", name: "День 17", post: 23 },
-    { id: "d18", badge: "DAY 18", name: "День 18", post: 24 },
-    { id: "d19", badge: "DAY 19", name: "День 19", post: 25 },
-    { id: "d20", badge: "DAY 20", name: "День 20", post: 26 }
-  ], test: { id: "w4", name: "Week 4 · Оценка работы префронтальной коры", post: 27 } },
-  { title: "Day 21–25 📝", sub: "Неделя 5", num: 5, after: 25, days: [
-    { id: "d21", badge: "DAY 21", name: "День 21", post: 28 },
-    { id: "d22", badge: "DAY 22", name: "День 22", post: 29 },
-    { id: "d23", badge: "DAY 23", name: "День 23", post: 30 },
-    { id: "d24", badge: "DAY 24", name: "День 24", post: 31 },
-    { id: "d25", badge: "DAY 25", name: "День 25", post: 32 }
-  ], test: { id: "w5", name: "Week 5 · Оценка работы префронтальной коры", post: 33 } },
-  { title: "Day 26–30 📝", sub: "Неделя 6", num: 6, after: 30, days: [
-    { id: "d26", badge: "DAY 26", name: "День 26", post: 34 },
-    { id: "d27", badge: "DAY 27", name: "День 27", post: 35 },
-    { id: "d28", badge: "DAY 28", name: "День 28", post: 36 },
-    { id: "d29", badge: "DAY 29", name: "День 29", post: 37 },
-    { id: "d30", badge: "DAY 30", name: "День 30", post: 38 }
-  ], test: { id: "w6", name: "Week 6 · Оценка работы префронтальной коры", post: 39 } },
-  { title: "Day 31–35 📝", sub: "Неделя 7", num: 7, after: 35, days: [
-    { id: "d31", badge: "DAY 31", name: "День 31", post: 40 },
-    { id: "d32", badge: "DAY 32", name: "День 32", post: 41 },
-    { id: "d33", badge: "DAY 33", name: "День 33", post: 42 },
-    { id: "d34", badge: "DAY 34", name: "День 34", post: 43 },
-    { id: "d35", badge: "DAY 35", name: "День 35", post: 44 }
-  ], test: { id: "w7", name: "Week 7 · Оценка работы префронтальной коры", post: 45 } },
-  { title: "Day 36–40 📝", sub: "Неделя 8", num: 8, after: 40, days: [
-    { id: "d36", badge: "DAY 36", name: "День 36", post: 46 },
-    { id: "d37", badge: "DAY 37", name: "День 37", post: 47 },
-    { id: "d38", badge: "DAY 38", name: "День 38", post: 48 },
-    { id: "d39", badge: "DAY 39", name: "День 39", post: 49 },
-    { id: "d40", badge: "DAY 40", name: "День 40", post: 50 }
-  ], test: { id: "w8", name: "Week 8 · Оценка работы префронтальной коры", post: 51 } },
-  { title: "Day 41–45 📝", sub: "Неделя 9", num: 9, after: 45, days: [
-    { id: "d41", badge: "DAY 41", name: "День 41", post: 52 },
-    { id: "d42", badge: "DAY 42", name: "День 42", post: 53 },
-    { id: "d43", badge: "DAY 43", name: "День 43", post: 54 },
-    { id: "d44", badge: "DAY 44", name: "День 44", post: 55 },
-    { id: "d45", badge: "DAY 45", name: "День 45", post: 56 }
-  ], test: { id: "w9", name: "Week 9 · Оценка работы префронтальной коры", post: 57 } },
-  { title: "Day 46–50 📝", sub: "Неделя 10", num: 10, after: 50, days: [
-    { id: "d46", badge: "DAY 46", name: "День 46", post: 58 },
-    { id: "d47", badge: "DAY 47", name: "День 47", post: 59 },
-    { id: "d48", badge: "DAY 48", name: "День 48", post: 60 },
-    { id: "d49", badge: "DAY 49", name: "День 49", post: 61 },
-    { id: "d50", badge: "DAY 50", name: "День 50", post: 62 }
-  ], test: { id: "w10", name: "Week 10 · Оценка работы префронтальной коры", post: 63 } },
-  { title: "Day 51–55 📝", sub: "Неделя 11", num: 11, after: 55, days: [
-    { id: "d51", badge: "DAY 51", name: "День 51", post: 64 },
-    { id: "d52", badge: "DAY 52", name: "День 52", post: 65 },
-    { id: "d53", badge: "DAY 53", name: "День 53", post: 66 },
-    { id: "d54", badge: "DAY 54", name: "День 54", post: 67 },
-    { id: "d55", badge: "DAY 55", name: "День 55", post: 68 }
-  ], test: { id: "w11", name: "Week 11 · Оценка работы префронтальной коры", post: 69 } },
-  { title: "Day 56–60 📝", sub: "Неделя 12 · Финал", num: 12, after: 60, days: [
-    { id: "d56", badge: "DAY 56", name: "День 56", post: 70 },
-    { id: "d57", badge: "DAY 57", name: "День 57", post: 71 },
-    { id: "d58", badge: "DAY 58", name: "День 58", post: 72 },
-    { id: "d59", badge: "DAY 59", name: "День 59", post: 73 },
+function go(id){
+  ["v1","v2","v3"].forEach(x=>document.getElementById(x).style.display=x===id?"block":"none");
+  if(id==="v1")renderHome();
+  if(id==="v2")renderWeeks();
+  window.scrollTo(0,0);
+}
+
+function renderHome(){
+  let p=st["pre"]?1:0;
+  let ep=document.getElementById("cPre");
+  ep.innerText=p+"/1"; ep.className="cnt"+(p?" done":"");
+  let d=0;
+  for(let i=1;i<=60;i++)if(st["d"+i])d++;
+  for(let i=1;i<=12;i++)if(st["w"+i])d++;
+  let ea=document.getElementById("cAll");
+  ea.innerText=d+"/72"; ea.className="cnt"+(d===72?" done":"");
+}
+
+function renderWeeks(){
+  let h="";
+  for(let w=0;w<12;w++){
+    let s=w*5+1,e=s+4,done=0;
+    for(let d=s;d<=e;d++)if(st["d"+d])done++;
+    if(st["w"+(w+1)])done++;
+    h+=`<div class="card" onclick="openW(${w})"><div><div class="title">Day ${s}–${e} 📝</div><div class="sub">Неделя ${w+1} + тест Week ${w+1}</div></div><div class="cnt ${done===6?'done':''}">${done}/6</div></div>`;
+  }
+  document.getElementById("wList").innerHTML=h;
+}
+
+function row(id,bdg,nm,pid){
+  let ok=!!st[id];
+  return `<div class="row ${ok?'on':''}"><div class="tleft" onclick="tog('${id}')"><div class="chk">${ok?'✓':''}</div><span class="bdg">${bdg}</span><span class="nm">${nm}</span></div><a class="clip" href="https://t.me{CH}/${pid}">📎</a></div>`;
+}
+
+function openPre(){
+  mode="pre";
+  document.getElementById("bBack").onclick=()=>go("v1");
+  document.getElementById("dTitle").innerText="Предварительная проверка 💌";
+  document.getElementById("dDesc").innerText="Пройдите этот тест до начала 1-го дня, чтобы зафиксировать исходную скорость решения.";
+  document.getElementById("dBody").innerHTML=row("pre","START","Предварительная проверка",PRE_POST);
+  go("v3");
+}
+
+function openW(w){
+  mode="w"; wIdx=w;
+  let s=w*5+1,e=s+4,wn=w+1;
+  document.getElementById("bBack").onclick=()=>go("v2");
+  document.getElementById("dTitle").innerText=`Day ${s}–${e} 📝`;
+  document.getElementById("dDesc").innerText=`Засекайте время при решении каждого дня. После завершения ${e}-го дня перейдите к тесту Week ${wn}.`;
+  let h="";
+  for(let d=s;d<=e;d++)h+=row("d"+d,"DAY "+(d<10?"0"+d:d),"День "+d,D_POSTS[d-1]);
+  h+=`<div class="div">Week ${wn} · Тестирование</div>`;
+  h+=row("w"+wn,"WEEK "+wn,`Week ${wn} · Оценка работы префронтальной коры`,W_POSTS[w]);
+  h+=`<div class="note">💡 Выполняйте тестирование Week ${wn} после ${e}-го дня занятий, чтобы оценить прогресс.</div>`;
+  document.getElementById("dBody").innerHTML=h;
+  go("v3");
+}
+
+function tog(id){
+  st[id]=!st[id];
+  localStorage.setItem("jp_m2",JSON.stringify(st));
+  if(mode==="pre")openPre();else openW(wIdx);
+}
+
+renderHome();
+</script>
+</body>
+</html>
