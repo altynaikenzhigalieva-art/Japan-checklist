@@ -110,7 +110,7 @@ function renderWeeks(){
 
 function row(id,nm,pid){
   let ok=!!st[id];
-  return `<div class="row ${ok?'on':''}"><div class="tleft" onclick="tog('${id}')"><div class="chk">${ok?'✓':''}</div><span class="nm">${nm}</span></div><a class="clip" target="_blank" href="https://t.me{CH}/${pid}">📎</a></div>`;
+  return <div class="row ${ok?'on':''}"><div class="tleft" onclick="tog('${id}')"><div class="chk">${ok?'✓':''}</div><span class="nm">${nm}</span></div><a class="clip" target="_blank" href="https://t.me{CH}/${pid}">📎</a></div>;
 }
 
 function openPre(){
