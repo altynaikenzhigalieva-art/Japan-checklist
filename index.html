@@ -6,103 +6,182 @@
 <title>Японские уравнения</title>
 <script src="https://telegram.org"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#f4f4f6;color:#1c1c1e;padding:16px;padding-bottom:36px}
-.banner{background:linear-gradient(135deg,#2b2d42,#4a4e69);border-radius:18px;padding:20px;color:#fff;text-align:center;margin-bottom:14px}
-.card{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.card.test{background:#fff9fa;border:1px solid #ffe0e6}
-.row{display:flex;align-items:center;justify-content:space-between;cursor:pointer}
-.bar{height:8px;background:#ebebf0;border-radius:9px;margin-top:8px;overflow:hidden}
-.fill{height:100%;background:#ff5e7e;width:0%;transition:.3s}
-.badge{background:#f4f4f6;padding:4px 9px;border-radius:8px;font-size:13px;font-weight:600;color:#8e8e93;flex-shrink:0}
-.badge.ok{background:#ffeef2;color:#ff5e7e}
-.chk{width:22px;height:22px;border:2px solid #c7c7cc;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;margin-right:10px;flex-shrink:0}
-.done .chk{background:#ff5e7e;border-color:#ff5e7e;color:#fff}
-.done .txt{text-decoration:line-through;color:#8e8e93}
-.lnk{background:#f4f4f6;padding:6px 10px;border-radius:8px;font-size:16px;cursor:pointer;border:none}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#fff;color:#1d1d1f;padding:16px 16px 40px;font-size:14px;line-height:1.4}
+.cover{background:#f5f5f7;border-radius:14px;padding:24px 16px;text-align:center;margin-bottom:16px;border:1px solid #ececef}
+.cover h1{font-size:18px;font-weight:600;letter-spacing:-0.2px;margin-bottom:4px}
+.cover p{font-size:12px;color:#86868b}
+.item-card{background:#f5f5f7;border-radius:12px;padding:13px 14px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.item-card:active{background:#ebebef}
+.left{display:flex;align-items:center;gap:12px}
+.ico{font-size:20px;width:28px;text-align:center;flex-shrink:0}
+.title{font-size:14px;font-weight:600;color:#1d1d1f}
+.sub{font-size:12px;color:#86868b;margin-top:1px}
+.cnt{font-size:13px;color:#86868b;font-weight:500;flex-shrink:0}
+.cnt.done{color:#1d1d1f;font-weight:600}
+.back{display:inline-block;font-size:13px;color:#86868b;padding:4px 0 14px;cursor:pointer}
+.sec-head{margin-bottom:14px}
+.sec-head h2{font-size:17px;font-weight:700;margin-bottom:6px}
+.sec-head p{font-size:12.5px;color:#6e6e73;line-height:1.45}
+.task-row{display:flex;align-items:center;justify-content:space-between;padding:10px 4px;border-bottom:1px solid #f2f2f4}
+.task-left{display:flex;align-items:center;gap:10px;flex:1;cursor:pointer}
+.circle{width:18px;height:18px;border-radius:50%;border:1.5px solid #c7c7cc;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.15s}
+.checked .circle{background:#1d1d1f;border-color:#1d1d1f;color:#fff;font-size:11px}
+.badge{background:#f2f2f5;color:#6e6e73;font-size:11px;font-weight:600;padding:2px 6px;border-radius:5px;letter-spacing:0.3px;flex-shrink:0}
+.t-name{font-size:13.5px;color:#1d1d1f}
+.checked .t-name{color:#a1a1a6;text-decoration:line-through}
+.clip{background:none;border:none;font-size:15px;padding:4px 6px;cursor:pointer;opacity:0.75}
+.divider{font-size:11.5px;font-weight:600;color:#86868b;text-transform:uppercase;letter-spacing:0.5px;margin:18px 0 6px;padding-left:4px}
+.note-box{background:#f9f9fb;border-radius:10px;padding:10px 12px;font-size:12px;color:#6e6e73;margin-top:8px;line-height:1.4}
+.foot{text-align:center;font-size:11px;color:#a1a1a6;margin-top:28px;line-height:1.5}
+.foot a{color:#6e6e73;text-decoration:underline}
 </style>
 </head>
 <body>
-<div id="home">
-  <div class="banner"><h3>Японские уравнения 🪭📝</h3><small>60 дней · 12 недель · Трекер прогресса</small></div>
-  <div class="card"><div class="row"><b>Общий прогресс</b><span id="tot">0/73</span></div><div class="bar"><div class="fill" id="pbar"></div></div></div>
-  <div id="list"></div>
+
+<!-- ЭКРАН 1: ГЛАВНАЯ -->
+<div id="vHome">
+  <div class="cover">
+    <h1>Японские уравнения 🪭📝</h1>
+    <p>личный трекер тренировок · 60 дней</p>
+  </div>
+
+  <div class="item-card" onclick="openPre()">
+    <div class="left">
+      <div class="ico">💌</div>
+      <div>
+        <div class="title">Предварительная проверка</div>
+        <div class="sub">Стартовый замер скорости</div>
+      </div>
+    </div>
+    <div class="cnt" id="cntPre">0/1</div>
+  </div>
+
+  <div class="item-card" onclick="openWeeks()">
+    <div class="left">
+      <div class="ico">📝</div>
+      <div>
+        <div class="title">Ежедневные уравнения</div>
+        <div class="sub">Day 1–60 и тесты Week 1–12</div>
+      </div>
+    </div>
+    <div class="cnt" id="cntAll">0/72</div>
+  </div>
+
+  <div class="foot">
+    Чек-лист канала <a href="https://t.me" target="_blank">«Японские уравнения🪭📝»</a><br>
+    Нажмите на 📎 справа от дня, чтобы перейти к заданию
+  </div>
 </div>
-<div id="sub" style="display:none">
-  <div onclick="showHome()" style="padding:8px 0 14px;font-weight:600;cursor:pointer">← Назад</div>
-  <h3 id="wtitle" style="margin-bottom:12px"></h3>
-  <div id="days"></div>
+
+<!-- ЭКРАН 2: СПИСОК 12 НЕДЕЛЬ -->
+<div id="vWeeks" style="display:none">
+  <div class="back" onclick="go('vHome')">← Назад</div>
+  <div class="sec-head">
+    <h2>Ежедневные уравнения 📝</h2>
+    <p>Решайте по одному развороту в день на время. После каждых 5 дней проходите тестирование недели.</p>
+  </div>
+  <div id="weeksList"></div>
 </div>
+
+<!-- ЭКРАН 3: ВНУТРИ ОДНОЙ НЕДЕЛИ (ДНИ + ТЕСТ) -->
+<div id="vDetail" style="display:none">
+  <div class="back" id="detailBack">← Назад</div>
+  <div class="sec-head">
+    <h2 id="detTitle"></h2>
+    <p id="detDesc"></p>
+  </div>
+  <div id="detBody"></div>
+</div>
+
 <script>
 const tg=window.Telegram&&window.Telegram.WebApp;
 if(tg){tg.ready();tg.expand();}
 const CH="4465378250";
 
-// Формат: [тип("d"=дни,"t"=тест), Заголовок, Подзаголовок, [[id, Название, номер_поста], ...]]
-const L=[
-  ["t","❤️ Предварительная проверка","Оценка работы префронтальной коры",[["pre","Предварительная проверка 📝",3]]],
-  ["d","🌸 Day 1 – 5","Неделя 1 · Тренировки",[["d1","День 1 📝",4],["d2","День 2 📝",5],["d3","День 3 📝",6],["d4","День 4 📝",7],["d5","День 5 📝",8]]],
-  ["t","📋 Week 1. Тестирование","Оценка работы префронтальной коры",[["w1","Тест после Week 1 📝",9]]],
-  ["d","🎋 Day 6 – 10","Неделя 2 · Тренировки",[["d6","День 6 📝",10],["d7","День 7 📝",11],["d8","День 8 📝",12],["d9","День 9 📝",13],["d10","День 10 📝",14]]],
-  ["t","📋 Week 2. Тестирование","Оценка работы префронтальной коры",[["w2","Тест после Week 2 📝",15]]],
-  ["d","🏮 Day 11 – 15","Неделя 3 · Тренировки",[["d11","День 11 📝",16],["d12","День 12 📝",17],["d13","День 13 📝",18],["d14","День 14 📝",19],["d15","День 15 📝",20]]],
-  ["t","📋 Week 3. Тестирование","Оценка работы префронтальной коры",[["w3","Тест после Week 3 📝",21]]],
-  ["d","⛩️ Day 16 – 20","Неделя 4 · Тренировки",[["d16","День 16 📝",22],["d17","День 17 📝",23],["d18","День 18 📝",24],["d19","День 19 📝",25],["d20","День 20 📝",26]]],
-  ["t","📋 Week 4. Тестирование","Оценка работы префронтальной коры",[["w4","Тест после Week 4 📝",27]]],
-  ["d","🎌 Day 21 – 25","Неделя 5 · Тренировки",[["d21","День 21 📝",28],["d22","День 22 📝",29],["d23","День 23 📝",30],["d24","День 24 📝",31],["d25","День 25 📝",32]]],
-  ["t","📋 Week 5. Тестирование","Оценка работы префронтальной коры",[["w5","Тест после Week 5 📝",33]]],
-  ["d","🍵 Day 26 – 30","Неделя 6 · Тренировки",[["d26","День 26 📝",34],["d27","День 27 📝",35],["d28","День 28 📝",36],["d29","День 29 📝",37],["d30","День 30 📝",38]]],
-  ["t","📋 Week 6. Тестирование","Оценка работы префронтальной коры",[["w6","Тест после Week 6 📝",39]]],
-  ["d","🗻 Day 31 – 35","Неделя 7 · Тренировки",[["d31","День 31 📝",40],["d32","День 32 📝",41],["d33","День 33 📝",42],["d34","День 34 📝",43],["d35","День 35 📝",44]]],
-  ["t","📋 Week 7. Тестирование","Оценка работы префронтальной коры",[["w7","Тест после Week 7 📝",45]]],
-  ["d","🌊 Day 36 – 40","Неделя 8 · Тренировки",[["d36","День 36 📝",46],["d37","День 37 📝",47],["d38","День 38 📝",48],["d39","День 39 📝",49],["d40","День 40 📝",50]]],
-  ["t","📋 Week 8. Тестирование","Оценка работы префронтальной коры",[["w8","Тест после Week 8 📝",51]]],
-  ["d","🎐 Day 41 – 45","Неделя 9 · Тренировки",[["d41","День 41 📝",52],["d42","День 42 📝",53],["d43","День 43 📝",54],["d44","День 44 📝",55],["d45","День 45 📝",56]]],
-  ["t","📋 Week 9. Тестирование","Оценка работы префронтальной коры",[["w9","Тест после Week 9 📝",57]]],
-  ["d","🍁 Day 46 – 50","Неделя 10 · Тренировки",[["d46","День 46 📝",58],["d47","День 47 📝",59],["d48","День 48 📝",60],["d49","День 49 📝",61],["d50","День 50 📝",62]]],
-  ["t","📋 Week 10. Тестирование","Оценка работы префронтальной коры",[["w10","Тест после Week 10 📝",63]]],
-  ["d","🎏 Day 51 – 55","Неделя 11 · Тренировки",[["d51","День 51 📝",64],["d52","День 52 📝",65],["d53","День 53 📝",66],["d54","День 54 📝",67],["d55","День 55 📝",68]]],
-  ["t","📋 Week 11. Тестирование","Оценка работы префронтальной коры",[["w11","Тест после Week 11 📝",69]]],
-  ["d","🏆 Day 56 – 60","Неделя 12 · Финал",[["d56","День 56 📝",70],["d57","День 57 📝",71],["d58","День 58 📝",72],["d59","День 59 📝",73],["d60","День 60 📝",74]]],
-  ["t","📋 Week 12. Тестирование","Финальная оценка коры",[["w12","Тест после Week 12 📝",75]]]
+// Предварительная проверка: [id, бейдж, название, номер_поста]
+const PRE=["pre","START","Предварительная проверка",3];
+
+// 12 недель: [Заголовок, Подзаголовок, Номер_недели, После_какого_дня, [[id, бейдж, название, номер_поста]...], [id_теста, название_теста, номер_поста]]
+const W=[
+  ["Day 1–5 📝","Неделя 1",1,5,[["d1","DAY 01","День 1",4],["d2","DAY 02","День 2",5],["d3","DAY 03","День 3",6],["d4","DAY 04","День 4",7],["d5","DAY 05","День 5",8]],["w1","Week 1 · Оценка работы префронтальной коры",9]],
+  ["Day 6–10 📝","Неделя 2",2,10,[["d6","DAY 06","День 6",10],["d7","DAY 07","День 7",11],["d8","DAY 08","День 8",12],["d9","DAY 09","День 9",13],["d10","DAY 10","День 10",14]],["w2","Week 2 · Оценка работы префронтальной коры",15]],
+  ["Day 11–15 📝","Неделя 3",3,15,[["d11","DAY 11","День 11",16],["d12","DAY 12","День 12",17],["d13","DAY 13","День 13",18],["d14","DAY 14","День 14",19],["d15","DAY 15","День 15",20]],["w3","Week 3 · Оценка работы префронтальной коры",21]],
+  ["Day 16–20 📝","Неделя 4",4,20,[["d16","DAY 16","День 16",22],["d17","DAY 17","День 17",23],["d18","DAY 18","День 18",24],["d19","DAY 19","День 19",25],["d20","DAY 20","День 20",26]],["w4","Week 4 · Оценка работы префронтальной коры",27]],
+  ["Day 21–25 📝","Неделя 5",5,25,[["d21","DAY 21","День 21",28],["d22","DAY 22","День 22",29],["d23","DAY 23","День 23",30],["d24","DAY 24","День 24",31],["d25","DAY 25","День 25",32]],["w5","Week 5 · Оценка работы префронтальной коры",33]],
+  ["Day 26–30 📝","Неделя 6",6,30,[["d26","DAY 26","День 26",34],["d27","DAY 27","День 27",35],["d28","DAY 28","День 28",36],["d29","DAY 29","День 29",37],["d30","DAY 30","День 30",38]],["w6","Week 6 · Оценка работы префронтальной коры",39]],
+  ["Day 31–35 📝","Неделя 7",7,35,[["d31","DAY 31","День 31",40],["d32","DAY 32","День 32",41],["d33","DAY 33","День 33",42],["d34","DAY 34","День 34",43],["d35","DAY 35","День 35",44]],["w7","Week 7 · Оценка работы префронтальной коры",45]],
+  ["Day 36–40 📝","Неделя 8",8,40,[["d36","DAY 36","День 36",46],["d37","DAY 37","День 37",47],["d38","DAY 38","День 38",48],["d39","DAY 39","День 39",49],["d40","DAY 40","День 40",50]],["w8","Week 8 · Оценка работы префронтальной коры",51]],
+  ["Day 41–45 📝","Неделя 9",9,45,[["d41","DAY 41","День 41",52],["d42","DAY 42","День 42",53],["d43","DAY 43","День 43",54],["d44","DAY 44","День 44",55],["d45","DAY 45","День 45",56]],["w9","Week 9 · Оценка работы префронтальной коры",57]],
+  ["Day 46–50 📝","Неделя 10",10,50,[["d46","DAY 46","День 46",58],["d47","DAY 47","День 47",59],["d48","DAY 48","День 48",60],["d49","DAY 49","День 49",61],["d50","DAY 50","День 50",62]],["w10","Week 10 · Оценка работы префронтальной коры",63]],
+  ["Day 51–55 📝","Неделя 11",11,55,[["d51","DAY 51","День 51",64],["d52","DAY 52","День 52",65],["d53","DAY 53","День 53",66],["d54","DAY 54","День 54",67],["d55","DAY 55","День 55",68]],["w11","Week 11 · Оценка работы префронтальной коры",69]],
+  ["Day 56–60 📝","Неделя 12 · Финал",12,60,[["d56","DAY 56","День 56",70],["d57","DAY 57","День 57",71],["d58","DAY 58","День 58",72],["d59","DAY 59","День 59",73],["d60","DAY 60","День 60",74]],["w12","Week 12 · Финальная оценка коры",75]]
 ];
 
-let st=JSON.parse(localStorage.getItem("jp2")||"{}");
+let st=JSON.parse(localStorage.getItem("jp_min")||"{}");
+let curView="home",curIdx=0;
 
-function showHome(){
-  document.getElementById("sub").style.display="none";
-  document.getElementById("home").style.display="block";
-  let a=0,b=0,h="";
-  L.forEach((w,i)=>{
-    let n=w[3].filter(x=>st[x[0]]).length;
-    a+=w[3].length; b+=n;
-    h+=`<div class="card row ${w[0]=='t'?'test':''}" onclick="openW(${i})"><div><b>${w[1]}</b><br><small style="color:#8e8e93">${w[2]}</small></div><span class="badge ${n==w[3].length?'ok':''}">${n}/${w[3].length}</span></div>`;
-  });
-  document.getElementById("list").innerHTML=h;
-  document.getElementById("tot").innerText=b+"/"+a;
-  document.getElementById("pbar").style.width=(b/a*100)+"%";
+function save(){localStorage.setItem("jp_min",JSON.stringify(st));}
+
+function go(id){
+  ["vHome","vWeeks","vDetail"].forEach(v=>document.getElementById(v).style.display=(v===id?"block":"none"));
+  if(id==="vHome") renderHome();
+  if(id==="vWeeks") renderWeeks();
+  window.scrollTo(0,0);
 }
 
-function openW(i){
-  document.getElementById("home").style.display="none";
-  document.getElementById("sub").style.display="block";
-  document.getElementById("wtitle").innerText=L[i][1];
+function renderHome(){
+  const pDone=st[PRE]?1:0;
+  const elPre=document.getElementById("cntPre");
+  elPre.innerText=pDone+"/1";
+  elPre.className="cnt"+(pDone?" done":"");
+
+  let done=0,total=0;
+  W.forEach(w=>{
+    w.forEach(d=>{total++;if(st[d])done++;});
+    total++;if(st[w])done++;
+  });
+  const elAll=document.getElementById("cntAll");
+  elAll.innerText=done+"/"+total;
+  elAll.className="cnt"+(done===total?" done":"");
+}
+
+function renderWeeks(){
   let h="";
-  L[i][3].forEach(x=>{
-    let ok=st[x[0]];
-    h+=`<div class="card row ${ok?'done':''}"><div onclick="tog(${i},'${x[0]}')" style="flex:1;display:flex;align-items:center"><span class="chk">${ok?'✓':''}</span><span class="txt">${x[1]}</span></div><button class="lnk" onclick="goPost(${x[2]})">🔗</button></div>`;
+  W.forEach((w,i)=>{
+    let d=w.filter(x=>st[x]).length+(st[w]?1:0);
+    h+=`<div class="item-card" onclick="openWeek(${i})">
+      <div><div class="title">${w}</div><div class="sub">${w} + тест Week ${w}</div></div>
+      <div class="cnt ${d===6?'done':''}">${d}/6</div>
+    </div>`;
   });
-  document.getElementById("days").innerHTML=h;
+  document.getElementById("weeksList").innerHTML=h;
 }
 
-function tog(i,k){st[k]=!st[k];localStorage.setItem("jp2",JSON.stringify(st));openW(i);}
-
-function goPost(pid){
-  const u=`https://t.me{CH}/${pid}`;
-  if(tg&&tg.openTelegramLink){tg.openTelegramLink(u);}else{window.open(u,"_blank");}
+function rowHtml(id,badge,name,postId){
+  const ok=!!st[id];
+  return `<div class="task-row ${ok?'checked':''}">
+    <div class="task-left" onclick="tog('${id}')">
+      <div class="circle">${ok?'✓':''}</div>
+      <span class="badge">${badge}</span>
+      <span class="t-name">${name}</span>
+    </div>
+    <button class="clip" onclick="lnk(${postId})">📎</button>
+  </div>`;
 }
 
-showHome();
-</script>
-</body>
-</html>
+function openPre(){
+  curView="pre";
+  document.getElementById("detailBack").onclick=()=>go("vHome");
+  document.getElementById("detTitle").innerText="Предварительная проверка 💌";
+  document.getElementById("detDesc").innerText="Пройдите этот тест до начала 1-го дня, чтобы зафиксировать исходную скорость решения и сравнить её с результатами следующих недель.";
+  document.getElementById("detBody").innerHTML=rowHtml(PRE,PRE,PRE,PRE);
+  go("vDetail");
+}
+
+function openWeek(i){
+  curView="week";curIdx=i;
+  const w=W[i];
+  document.getElementById("detailBack").onclick=()=>go("vWeeks");
+  document.getElementById("detTitle").innerText=w;
+  document.getElementById("detDesc").innerText=`Засекайте время при решении каждого дня. После завершения ${w}-го дня перейдите к тесту Week ${w}.`;
