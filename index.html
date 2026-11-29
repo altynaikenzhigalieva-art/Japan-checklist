@@ -563,11 +563,7 @@ function openW(w) {
 
   for (var d = s; d <= e; d++) {
 
-    h += row(
-      "d" + d,
-      "День " + d,
-      DP[d - 1]
-    );
+    h += row("d" + d, "День " + d, DP[d - 1], true);
 
   }
 
