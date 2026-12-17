@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Японские уравнения</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 
 <style>
 * {
@@ -23,6 +23,10 @@ body {
   line-height: 1.4;
 }
 
+/* ====================================
+   ИСХОДНЫЙ ДИЗАЙН
+==================================== */
+
 .cover {
   background: #f5f5f7;
   border-radius: 14px;
@@ -30,6 +34,7 @@ body {
   text-align: center;
   margin-bottom: 16px;
   border: 1px solid #ececef;
+  position: relative;
 }
 
 .cover h1 {
@@ -212,18 +217,398 @@ body {
   color: #6e6e73;
   text-decoration: none;
 }
+
+/* ====================================
+   КНОПКА СЕРДЕЧКА
+==================================== */
+
+.heart-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  transition: transform .2s, background .2s;
+}
+
+.heart-btn:active {
+  transform: scale(.9);
+  background: #fceff1;
+}
+
+/* ====================================
+   БОКОВАЯ ПАНЕЛЬ
+==================================== */
+
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.38);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .3s ease, visibility .3s ease;
+}
+
+.drawer-overlay.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(82%, 330px);
+  height: 100%;
+  height: 100dvh;
+  background: #fff;
+  border-radius: 18px 0 0 18px;
+  padding: 22px 18px;
+  box-shadow: -5px 0 25px rgba(0,0,0,.08);
+  transform: translateX(100%);
+  transition: transform .3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer-overlay.open .drawer {
+  transform: translateX(0);
+}
+
+.drawer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.drawer-title {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.drawer-close {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: #f5f5f7;
+  color: #6e6e73;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.drawer-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 15px 12px;
+  margin-bottom: 7px;
+  background: #f5f5f7;
+  border: none;
+  border-radius: 11px;
+  color: #1d1d1f;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.drawer-item:active {
+  background: #eaeaec;
+}
+
+.drawer-item .arrow {
+  color: #a1a1a6;
+  font-size: 17px;
+}
+
+/* ====================================
+   СТРАНИЦЫ-ЗАГЛУШКИ
+==================================== */
+
+.placeholder {
+  padding-top: 4px;
+}
+
+.placeholder-message {
+  margin-top: 18px;
+  background: #f5f5f7;
+  border-radius: 12px;
+  padding: 18px 15px;
+  color: #86868b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ====================================
+   СТАТИСТИКА И КАЛЕНДАРЬ
+==================================== */
+
+.stats-section {
+  margin-top: 18px;
+}
+
+.stats-section-title {
+  font-size: 13px;
+  font-weight: 650;
+  margin-bottom: 10px;
+}
+
+.calendar-month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #f5f5f7;
+  border: 1px solid #ececef;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.calendar-month-name { font-size: 14px; font-weight: 650; text-transform: capitalize; }
+.month-arrow {
+  width: 34px; height: 34px; border: 0; border-radius: 9px;
+  background: #fff; color: #6e6e73; font-size: 19px; cursor: pointer;
+}
+.calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.calendar-weekday { text-align: center; color: #86868b; font-size: 10px; font-weight: 600; padding: 5px 0; }
+.stat-day {
+  aspect-ratio: 1 / 1; min-width: 0; border: 1px solid #ececef;
+  border-radius: 9px; background: #f5f5f7; color: #6e6e73;
+  font-size: 12px; font-weight: 600; cursor: pointer;
+  transition: background .18s, border-color .18s, transform .18s;
+}
+.stat-day:active { transform: scale(.94); }
+.stat-day.completed { background: #798e6d; border-color: #798e6d; color: #fff; }
+.stat-day.today { outline: 2px solid #a8b69e; outline-offset: 1px; }
+.stat-day.other-month { visibility: hidden; pointer-events: none; }
+.stat-day.future { color: #b8b8bd; }
+
+.calendar-legend {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 11px 2px 0;
+  color: #86868b;
+  font-size: 11px;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: #798e6d;
+  display: inline-block;
+}
+
+.stats-save {
+  width: 100%;
+  border: none;
+  border-radius: 11px;
+  background: #798e6d;
+  color: #fff;
+  padding: 13px 14px;
+  margin-top: 13px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.stats-save:active {
+  background: #667b5b;
+}
+
+.stats-save:disabled {
+  opacity: .65;
+}
+
+.stats-summary {
+  background: #f5f5f7;
+  border: 1px solid #ececef;
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 17px;
+}
+
+.stats-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.stats-metric {
+  text-align: center;
+}
+
+.stats-metric-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: #46593d;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-metric-label {
+  margin-top: 3px;
+  color: #86868b;
+  font-size: 10.5px;
+}
+
+.stats-progress-track {
+  height: 7px;
+  border-radius: 10px;
+  background: #e5e5e9;
+  overflow: hidden;
+  margin-top: 13px;
+}
+
+.stats-progress-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 10px;
+  background: #798e6d;
+  transition: width .25s ease;
+}
+
+.cycles-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding: 13px 14px;
+  border: 1px solid #ececef;
+  border-radius: 11px;
+  background: #fff;
+  color: #1d1d1f;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cycles-toggle .arrow {
+  color: #86868b;
+  transition: transform .2s;
+}
+
+.cycles-toggle.open .arrow {
+  transform: rotate(90deg);
+}
+
+.cycles-list {
+  display: none;
+  margin-top: 7px;
+}
+
+.cycles-list.open {
+  display: block;
+}
+
+.cycle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  background: #f5f5f7;
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+.cycle-name {
+  font-weight: 600;
+}
+
+.cycle-detail {
+  color: #86868b;
+  text-align: right;
+  font-size: 11px;
+}
+
+.users-counter {
+  display: none;
+  margin-top: 20px;
+  padding: 13px 14px;
+  border-radius: 11px;
+  background: #f6f8f5;
+  color: #5c6e53;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.stats-hint {
+  margin-top: 8px;
+  color: #a1a1a6;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.streak-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 12px; padding: 13px 14px; border-radius: 11px;
+  background: #f6f8f5; color: #5c6e53;
+}
+.streak-value { font-size: 20px; font-weight: 700; color: #46593d; }
+.intro-link-card { margin-bottom: 9px; }
+.intro-link-card .cnt { font-size: 20px; }
+.chart-card {
+  background: #f5f5f7; border: 1px solid #ececef; border-radius: 12px;
+  padding: 14px; margin-top: 14px;
+}
+.chart-wrap { position: relative; width: 100%; min-height: 240px; }
+.chart-empty { background: #f5f5f7; border: 1px solid #ececef; border-radius: 12px; padding: 18px 15px; color: #86868b; font-size: 13px; line-height: 1.5; margin-top: 14px; }
+
 </style>
 </head>
 
 <body>
 
-<!-- ГЛАВНАЯ СТРАНИЦА -->
+<!-- ====================================
+     ГЛАВНАЯ СТРАНИЦА
+==================================== -->
 
 <div id="v1">
 
   <div class="cover">
+
+    <button class="heart-btn"
+      type="button"
+      onclick="openDrawer()"
+      aria-label="Дополнительное меню">
+      ❤️
+    </button>
+
     <h1>🪭 Японские уравнения</h1>
     <p>личный трекер тренировок · 60 дней</p>
+
+  </div>
+
+  <div class="card" onclick="openIntro()">
+    <div class="left">
+      <div class="ico">📖</div>
+      <div>
+        <div class="title">Введение</div>
+        <div class="sub">Перед началом программы</div>
+      </div>
+    </div>
+    <div class="cnt">›</div>
   </div>
 
   <div class="card" id="cardPre" onclick="openPre()">
@@ -260,7 +645,9 @@ body {
 </div>
 
 
-<!-- СПИСОК НЕДЕЛЬ -->
+<!-- ====================================
+     СПИСОК НЕДЕЛЬ
+==================================== -->
 
 <div id="v2" style="display:none">
 
@@ -279,7 +666,9 @@ body {
 </div>
 
 
-<!-- СТРАНИЦА ОТДЕЛЬНОЙ НЕДЕЛИ -->
+<!-- ====================================
+     СТРАНИЦА ОТДЕЛЬНОЙ НЕДЕЛИ
+==================================== -->
 
 <div id="v3" style="display:none">
 
@@ -291,6 +680,196 @@ body {
   </div>
 
   <div id="dBody"></div>
+
+</div>
+
+
+<!-- ====================================
+     ВВЕДЕНИЕ
+==================================== -->
+
+<div id="v4" style="display:none">
+
+  <div class="back" onclick="go('v1')">← Назад</div>
+
+  <div class="head">
+    <h2>📖 Введение</h2>
+    <p>Перед началом программы</p>
+  </div>
+
+  <div class="card intro-link-card" onclick="openTelegramResource('https://t.me/c/4465378250/155')">
+    <div class="left">
+      <div class="ico">📖</div>
+      <div><div class="title">Введение</div><div class="sub">О программе и её правилах</div></div>
+    </div>
+    <div class="cnt">›</div>
+  </div>
+
+  <div class="card intro-link-card" onclick="openTelegramResource('https://t.me/c/4465378250/23')">
+    <div class="left">
+      <div class="ico">✍️</div>
+      <div><div class="title">Как записывать результаты</div><div class="sub">Инструкция по фиксации времени и баллов</div></div>
+    </div>
+    <div class="cnt">›</div>
+  </div>
+
+</div>
+
+
+<!-- ====================================
+     СТАТИСТИКА
+==================================== -->
+
+<div id="v5" style="display:none">
+
+  <div class="back" onclick="go('v1')">← Назад</div>
+
+  <div class="head">
+    <h2>Статистика 📊</h2>
+    <p>Отмечай выполненные дни и следи за своим прогрессом.</p>
+  </div>
+
+  <div class="stats-section">
+    <div class="stats-section-title">Календарь занятий</div>
+    <div id="statsCalendar"></div>
+
+    <div class="calendar-legend">
+      <span class="legend-dot"></span>
+      <span>День выполнен</span>
+      <span style="margin-left:8px">·</span>
+      <span>Нажми на день, чтобы изменить отметку</span>
+    </div>
+
+    <button class="stats-save" id="saveStatsBtn"
+      type="button" onclick="saveCalendarChanges()">
+      Сохранить изменения
+    </button>
+    <div class="stats-hint" id="statsSaveHint">
+      Отмечай даты занятий вручную или выполняй ежедневные задания — сегодняшняя дата отметится автоматически.
+    </div>
+  </div>
+
+  <div class="stats-summary">
+    <div class="stats-section-title">Твой прогресс</div>
+    <div class="stats-summary-grid">
+      <div class="stats-metric">
+        <div class="stats-metric-value" id="statsDone">0</div>
+        <div class="stats-metric-label">Пройдено</div>
+      </div>
+      <div class="stats-metric">
+        <div class="stats-metric-value" id="statsLeft">60</div>
+        <div class="stats-metric-label">Осталось</div>
+      </div>
+      <div class="stats-metric">
+        <div class="stats-metric-value" id="statsPercent">0%</div>
+        <div class="stats-metric-label">Прогресс</div>
+      </div>
+    </div>
+    <div class="stats-progress-track">
+      <div class="stats-progress-fill" id="statsProgressFill"></div>
+    </div>
+    <div class="streak-card">
+      <div><div class="stats-section-title" style="margin:0 0 2px">Ударный режим 🔥</div><div class="stats-hint" style="margin:0">Календарные дни подряд без пропусков</div></div>
+      <div class="streak-value" id="statsStreak">0 дней</div>
+    </div>
+  </div>
+
+  <button class="cycles-toggle" id="cyclesToggle"
+    type="button" onclick="toggleCycles()"
+    aria-expanded="false">
+    <span>Прохождения по циклам</span>
+    <span class="arrow">›</span>
+  </button>
+
+  <div class="cycles-list" id="cyclesList"></div>
+
+  <div class="users-counter" id="usersCounter" aria-live="polite"></div>
+
+</div>
+
+
+<!-- ====================================
+     ГРАФИК ПРОГРЕССА
+==================================== -->
+
+<div id="v6" style="display:none">
+
+  <div class="back" onclick="go('v1')">← Назад</div>
+
+  <div class="head">
+    <h2>Мой прогресс графиком 📈</h2>
+    <p>Наблюдай за изменением своих результатов.</p>
+  </div>
+
+  <div id="chartContent"></div>
+
+</div>
+
+
+<!-- ====================================
+     ВОПРОС / ОТВЕТ
+==================================== -->
+
+<div id="v7" style="display:none">
+
+  <div class="back" onclick="go('v1')">← Назад</div>
+
+  <div class="head">
+    <h2>Вопрос/ответ 💛</h2>
+    <p>Ответы на вопросы о программе.</p>
+  </div>
+
+  <div class="placeholder">
+    <div class="placeholder-message">
+      Здесь появится раздел с вопросами и ответами.
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ====================================
+     БОКОВАЯ ВЫЕЗЖАЮЩАЯ ПАНЕЛЬ
+==================================== -->
+
+<div class="drawer-overlay" id="drawerOverlay"
+  onclick="closeDrawer()">
+
+  <div class="drawer"
+    onclick="event.stopPropagation()">
+
+    <div class="drawer-top">
+      <div class="drawer-title">Дополнительно</div>
+
+      <button class="drawer-close"
+        type="button"
+        onclick="closeDrawer()">
+        ×
+      </button>
+    </div>
+
+    <button class="drawer-item"
+      type="button"
+      onclick="openMenuPage('v5')">
+      <span>Статистика 📊</span>
+      <span class="arrow">›</span>
+    </button>
+
+    <button class="drawer-item"
+      type="button"
+      onclick="openMenuPage('v6')">
+      <span>Мой прогресс графиком 📈</span>
+      <span class="arrow">›</span>
+    </button>
+
+    <button class="drawer-item"
+      type="button"
+      onclick="openMenuPage('v7')">
+      <span>Вопрос/ответ 💛</span>
+      <span class="arrow">›</span>
+    </button>
+
+  </div>
 
 </div>
 
@@ -315,10 +894,7 @@ if (tg) {
 // НАСТРОЙКИ КАНАЛА
 // ====================================
 
-// ID приватного канала из твоей ссылки
 var CHANNEL_ID = "4465378250";
-
-// Пригласительная ссылка
 var INVITE_LINK = "https://t.me/+nZN47nsedi84MTdi";
 
 
@@ -326,11 +902,7 @@ var INVITE_LINK = "https://t.me/+nZN47nsedi84MTdi";
 // ССЫЛКИ НА ЗАДАНИЯ
 // ====================================
 
-// Предварительная проверка
 var PRE_POST = "29";
-
-// Ссылки на дни 1–60.
-// Нули означают, что ссылка пока не добавлена.
 
 var DP = [
   "5","8","11","13","14",
@@ -346,8 +918,6 @@ var DP = [
   "0","0","0","0","0",
   "0","0","0","0","0"
 ];
-
-// Ссылки на тесты Week 1–12
 
 var WP = [
   "16","38","59","75",
@@ -371,28 +941,54 @@ try {
 var mode = "pre";
 var wIdx = 0;
 
+// Черновые отметки календаря до нажатия «Сохранить».
+var calendarDraft = {};
+var calendarMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+var progressChart = null;
+
+
+// ====================================
+// БОКОВАЯ ПАНЕЛЬ
+// ====================================
+
+function openDrawer() {
+  document.getElementById("drawerOverlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeDrawer() {
+  document.getElementById("drawerOverlay").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+function openMenuPage(id) {
+  closeDrawer();
+  go(id);
+}
+
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") closeDrawer();
+});
+
 
 // ====================================
 // ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ
 // ====================================
 
 function go(id) {
-
-  var views = ["v1", "v2", "v3"];
+  var views = ["v1", "v2", "v3", "v4", "v5", "v6", "v7"];
 
   for (var i = 0; i < views.length; i++) {
-
     document.getElementById(views[i]).style.display =
       views[i] === id ? "block" : "none";
-
   }
 
   if (id === "v1") renderHome();
-
   if (id === "v2") renderWeeks();
+  if (id === "v5") renderStatistics();
+  if (id === "v6") renderProgressChart();
 
   window.scrollTo(0, 0);
-
 }
 
 
@@ -401,18 +997,14 @@ function go(id) {
 // ====================================
 
 function renderHome() {
-
   var p = st["pre"] ? 1 : 0;
-
   var ep = document.getElementById("cPre");
 
   ep.innerText = p + "/1";
-
   ep.className = "cnt" + (p ? " done" : "");
 
   document.getElementById("cardPre").className =
     "card" + (p ? " all-done" : "");
-
 
   var d = 0;
 
@@ -425,14 +1017,11 @@ function renderHome() {
   }
 
   var ea = document.getElementById("cAll");
-
   ea.innerText = d + "/72";
-
   ea.className = "cnt" + (d === 72 ? " done" : "");
 
   document.getElementById("cardAll").className =
     "card" + (d === 72 ? " all-done" : "");
-
 }
 
 
@@ -441,11 +1030,9 @@ function renderHome() {
 // ====================================
 
 function renderWeeks() {
-
   var h = "";
 
   for (var w = 0; w < 12; w++) {
-
     var s = w * 5 + 1;
     var e = s + 4;
     var done = 0;
@@ -461,22 +1048,17 @@ function renderWeeks() {
     h +=
       '<div class="card ' + (ok ? 'all-done' : '') +
       '" onclick="openW(' + w + ')">' +
-
       '<div>' +
       '<div class="title">' + (ok ? '✅ ' : '📝 ') + 'Day ' + s + "–" + e + '</div>' +
       '<div class="sub">Неделя ' + (w + 1) +
       ' + тест Week ' + (w + 1) + '</div>' +
       '</div>' +
-
       '<div class="cnt ' + (ok ? 'done' : '') + '">' +
       done + '/6</div>' +
-
       '</div>';
-
   }
 
   document.getElementById("wList").innerHTML = h;
-
 }
 
 
@@ -485,28 +1067,18 @@ function renderWeeks() {
 // ====================================
 
 function row(id, nm, pid) {
-
   var ok = !!st[id];
 
   return (
-
     '<div class="row ' + (ok ? 'on' : '') + '">' +
-
       '<div class="tleft" onclick="tog(\'' + id + '\')">' +
-
         '<div class="chk">' + (ok ? '✓' : '') + '</div>' +
-
         '<span class="nm">' + nm + '</span>' +
-
       '</div>' +
-
       '<button class="clip" type="button" ' +
       'onclick="openPost(\'' + pid + '\')">📎</button>' +
-
     '</div>'
-
   );
-
 }
 
 
@@ -515,7 +1087,6 @@ function row(id, nm, pid) {
 // ====================================
 
 function openPre() {
-
   mode = "pre";
 
   document.getElementById("bBack").onclick =
@@ -531,7 +1102,6 @@ function openPre() {
     row("pre", "Предварительная проверка", PRE_POST);
 
   go("v3");
-
 }
 
 
@@ -540,9 +1110,7 @@ function openPre() {
 // ====================================
 
 function openW(w) {
-
   mode = "w";
-
   wIdx = w;
 
   var s = w * 5 + 1;
@@ -562,13 +1130,10 @@ function openW(w) {
   var h = "";
 
   for (var d = s; d <= e; d++) {
-
     h += row("d" + d, "День " + d, DP[d - 1], true);
-
   }
 
-  h +=
-    '<div class="div">Week ' + wn + ' · Тестирование</div>';
+  h += '<div class="div">Week ' + wn + ' · Тестирование</div>';
 
   h += row(
     "w" + wn,
@@ -583,9 +1148,7 @@ function openW(w) {
     '</div>';
 
   document.getElementById("dBody").innerHTML = h;
-
   go("v3");
-
 }
 
 
@@ -593,20 +1156,295 @@ function openW(w) {
 // ОТМЕТКА ВЫПОЛНЕННОГО ЗАДАНИЯ
 // ====================================
 
-function tog(id) {
+function localDateKey(date) {
+  var y = date.getFullYear();
+  var m = String(date.getMonth() + 1).padStart(2, "0");
+  var d = String(date.getDate()).padStart(2, "0");
+  return y + "-" + m + "-" + d;
+}
 
+function tog(id) {
   st[id] = !st[id];
 
-  try {
-    localStorage.setItem("jp_kh", JSON.stringify(st));
-  } catch(e) {}
-
-  if (mode === "pre") {
-    openPre();
-  } else {
-    openW(wIdx);
+  // При отметке ежедневного задания привязываем занятие к сегодняшней дате.
+  if (/^d([1-9]|[1-5][0-9]|60)$/.test(id)) {
+    var todayKey = localDateKey(new Date());
+    if (st[id]) st["cal_" + todayKey] = true;
+    else {
+      var anotherDoneToday = false;
+      for (var n = 1; n <= 60; n++) {
+        if (n !== Number(id) && st["d" + n]) { anotherDoneToday = true; break; }
+      }
+      if (!anotherDoneToday) delete st["cal_" + todayKey];
+    }
   }
 
+  try { localStorage.setItem("jp_kh", JSON.stringify(st)); } catch(e) {}
+
+  if (mode === "pre") openPre();
+  else openW(wIdx);
+}
+
+
+// ====================================
+// СТАТИСТИКА: КАЛЕНДАРЬ ПО РЕАЛЬНЫМ ДАТАМ
+// Календарные отметки хранятся в jp_kh как cal_YYYY-MM-DD.
+// ====================================
+
+function renderStatistics() {
+  try { st = JSON.parse(localStorage.getItem("jp_kh") || "{}"); }
+  catch(e) { st = {}; }
+  calendarDraft = {};
+  Object.keys(st).forEach(function(key) {
+    if (key.indexOf("cal_") === 0) calendarDraft[key.slice(4)] = !!st[key];
+  });
+  renderCalendar();
+  renderStatsSummary();
+  renderCycleBreakdown();
+}
+
+function changeCalendarMonth(offset) {
+  calendarMonth = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + offset, 1);
+  renderCalendar();
+}
+
+function renderCalendar() {
+  var year = calendarMonth.getFullYear();
+  var month = calendarMonth.getMonth();
+  var first = new Date(year, month, 1);
+  var daysInMonth = new Date(year, month + 1, 0).getDate();
+  var mondayOffset = (first.getDay() + 6) % 7;
+  var todayKey = localDateKey(new Date());
+  var monthName = first.toLocaleDateString("ru-RU", { month: "long", year: "numeric" });
+  var html = '<div class="calendar-month-nav">' +
+    '<button type="button" class="month-arrow" onclick="changeCalendarMonth(-1)" aria-label="Предыдущий месяц">‹</button>' +
+    '<div class="calendar-month-name">' + monthName + '</div>' +
+    '<button type="button" class="month-arrow" onclick="changeCalendarMonth(1)" aria-label="Следующий месяц">›</button>' +
+    '</div><div class="calendar-grid">';
+  var weekdays = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+  weekdays.forEach(function(day) { html += '<div class="calendar-weekday">' + day + '</div>'; });
+  for (var blank = 0; blank < mondayOffset; blank++) html += '<button class="stat-day other-month" tabindex="-1" aria-hidden="true"></button>';
+  for (var day = 1; day <= daysInMonth; day++) {
+    var date = new Date(year, month, day);
+    var key = localDateKey(date);
+    var done = !!calendarDraft[key];
+    var isToday = key === todayKey;
+    var future = date > new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
+    html += '<button type="button" class="stat-day ' + (done ? 'completed ' : '') +
+      (isToday ? 'today ' : '') + (future ? 'future' : '') +
+      '" aria-pressed="' + done + '" aria-label="' + day + ' ' + monthName + (done ? ', выполнено' : '') +
+      '" onclick="toggleCalendarDate(&quot;' + key + '&quot;)">' + day + '</button>';
+  }
+  var totalCells = mondayOffset + daysInMonth;
+  var trailing = (7 - (totalCells % 7)) % 7;
+  for (var tail = 0; tail < trailing; tail++) html += '<button class="stat-day other-month" tabindex="-1" aria-hidden="true"></button>';
+  html += '</div>';
+  document.getElementById("statsCalendar").innerHTML = html;
+}
+
+function toggleCalendarDate(key) {
+  calendarDraft[key] = !calendarDraft[key];
+  renderCalendar();
+  document.getElementById("statsSaveHint").innerText = "Есть несохранённые изменения. Нажми «Сохранить изменения».";
+}
+
+function saveCalendarChanges() {
+  Object.keys(st).forEach(function(key) {
+    if (key.indexOf("cal_") === 0) delete st[key];
+  });
+  Object.keys(calendarDraft).forEach(function(dateKey) {
+    if (calendarDraft[dateKey]) st["cal_" + dateKey] = true;
+  });
+  try { localStorage.setItem("jp_kh", JSON.stringify(st)); }
+  catch(e) { alert("Не удалось сохранить изменения. Проверь настройки хранилища браузера."); return; }
+  renderCalendar();
+  renderStatsSummary();
+  renderCycleBreakdown();
+  renderHome();
+  document.getElementById("statsSaveHint").innerText = "Изменения сохранены.";
+}
+
+function getCalendarDates() {
+  var dates = {};
+  Object.keys(st).forEach(function(key) {
+    if (key.indexOf("cal_") === 0 && st[key]) dates[key.slice(4)] = true;
+  });
+  return dates;
+}
+
+function calculateStreak() {
+  var dates = getCalendarDates();
+  var cursor = new Date();
+  cursor.setHours(0, 0, 0, 0);
+  var todayKey = localDateKey(cursor);
+  // Если сегодня ещё не занимались, серия может продолжаться со вчерашнего дня.
+  if (!dates[todayKey]) cursor.setDate(cursor.getDate() - 1);
+  var count = 0;
+  while (dates[localDateKey(cursor)]) {
+    count++;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return count;
+}
+
+function renderStatsSummary() {
+  var completed = Object.keys(getCalendarDates()).length;
+  var remaining = Math.max(0, 60 - completed);
+  var percent = Math.min(100, Math.round((completed / 60) * 100));
+  document.getElementById("statsDone").innerText = completed;
+  document.getElementById("statsLeft").innerText = remaining;
+  document.getElementById("statsPercent").innerText = percent + "%";
+  document.getElementById("statsProgressFill").style.width = percent + "%";
+  document.getElementById("statsStreak").innerText = calculateStreak() + " дн.";
+}
+
+function renderCycleBreakdown() {
+  var html = "";
+  for (var week = 1; week <= 12; week++) {
+    var firstDay = (week - 1) * 5 + 1;
+    var completedDays = 0;
+    for (var day = firstDay; day < firstDay + 5; day++) if (st["d" + day]) completedDays++;
+    var testDone = !!st["w" + week];
+    html += '<div class="cycle-row"><span class="cycle-name">Неделя ' + week + '</span>' +
+      '<span class="cycle-detail">' + completedDays + '/5 дней · тест ' +
+      (testDone ? '✓ выполнен' : 'не выполнен') + '</span></div>';
+  }
+  document.getElementById("cyclesList").innerHTML = html;
+}
+
+function toggleCycles() {
+  var list = document.getElementById("cyclesList");
+  var button = document.getElementById("cyclesToggle");
+  var isOpen = list.classList.toggle("open");
+  button.classList.toggle("open", isOpen);
+  button.setAttribute("aria-expanded", String(isOpen));
+}
+
+
+// ====================================
+// ОБЩИЙ СЧЁТЧИК ПОЛЬЗОВАТЕЛЕЙ
+// CounterAPI.com: публичный API без ключа.
+// Один браузер учитывается один раз через localStorage.
+// ====================================
+
+var USER_COUNTER_NAMESPACE = "japanese-equations-tracker";
+var USER_COUNTER_KEY = "all-users";
+var USER_COUNTER_MARKER = "jp_kh_user_counted_v1";
+
+function showUsersCounter(value) {
+  if (typeof value !== "number" || !isFinite(value) || value < 0) return;
+
+  var box = document.getElementById("usersCounter");
+  box.innerText = "👥 Нас уже: " + Math.floor(value).toLocaleString("ru-RU") + " чел.";
+  box.style.display = "block";
+}
+
+function loadUsersCounter() {
+  var alreadyCounted = false;
+
+  try {
+    alreadyCounted = localStorage.getItem(USER_COUNTER_MARKER) === "1";
+  } catch(e) {
+    // Без localStorage не выполняем инкремент, чтобы не считать
+    // каждое обновление страницы новым пользователем.
+    return;
+  }
+
+  var baseUrl = "https://counterapi.com/api/" +
+    encodeURIComponent(USER_COUNTER_NAMESPACE) + "/view/" +
+    encodeURIComponent(USER_COUNTER_KEY);
+
+  var url = alreadyCounted
+    ? baseUrl + "?readOnly=true"
+    : baseUrl;
+
+  fetch(url, { method: "GET", cache: "no-store" })
+    .then(function(response) {
+      if (!response.ok) throw new Error("Counter API unavailable");
+      return response.json();
+    })
+    .then(function(data) {
+      if (!data || typeof data.value !== "number") {
+        throw new Error("Invalid counter response");
+      }
+
+      if (!alreadyCounted) {
+        try {
+          localStorage.setItem(USER_COUNTER_MARKER, "1");
+        } catch(e) {}
+      }
+
+      showUsersCounter(data.value);
+    })
+    .catch(function() {
+      // Если первое увеличение не удалось, разрешаем повторную попытку
+      // при следующем открытии приложения. Блок остаётся скрытым.
+      if (!alreadyCounted) {
+        try {
+          localStorage.removeItem(USER_COUNTER_MARKER);
+        } catch(e) {}
+      }
+    });
+}
+
+
+// ====================================
+// TELEGRAM-ССЫЛКИ И ГРАФИК РЕЗУЛЬТАТОВ
+// ====================================
+
+function openTelegramResource(url) {
+  if (tg && typeof tg.openTelegramLink === "function") {
+    try { tg.openTelegramLink(url); return; } catch(e) {}
+  }
+  window.open(url, "_blank", "noopener");
+}
+
+function extractProgressResults() {
+  var raw = st.results || st.resultHistory || st.progressResults || [];
+  var items = Array.isArray(raw) ? raw : Object.keys(raw).map(function(k) {
+    var value = raw[k];
+    return typeof value === "object" ? Object.assign({ label: k }, value) : { label: k, value: value };
+  });
+  return items.map(function(item, index) {
+    if (!item || typeof item !== "object") return null;
+    var source = item.time != null ? item.time : (item.timeSeconds != null ? item.timeSeconds : (item.score != null ? item.score : item.value));
+    var value = typeof source === "string" && /^\d{1,2}:\d{2}$/.test(source)
+      ? Number(source.split(":")[0]) * 60 + Number(source.split(":")[1]) : Number(source);
+    if (!isFinite(value)) return null;
+    return { label: item.date || item.day || item.label || ("Запись " + (index + 1)), value: value,
+      series: item.time != null || item.timeSeconds != null ? "Время (сек.)" : (item.score != null ? "Баллы" : "Результат") };
+  }).filter(Boolean);
+}
+
+function renderProgressChart() {
+  try { st = JSON.parse(localStorage.getItem("jp_kh") || "{}"); } catch(e) {}
+  if (progressChart) { progressChart.destroy(); progressChart = null; }
+  var host = document.getElementById("chartContent");
+  var data = extractProgressResults();
+  if (!data.length) {
+    host.innerHTML = '<div class="chart-empty">📈 Здесь пока нет записей с временем или баллами. Когда результаты будут сохранены в приложении в разделе <b>results</b> внутри jp_kh, график появится автоматически. Отметки выполнения дней сами по себе не содержат числовых результатов, поэтому я не подставляю вымышленные значения.</div>';
+    return;
+  }
+  host.innerHTML = '<div class="chart-card"><div class="stats-section-title">Динамика результатов</div><div class="chart-wrap"><canvas id="resultsChart" aria-label="График результатов" role="img"></canvas></div></div>';
+  if (typeof Chart === "undefined") {
+    host.innerHTML += '<div class="stats-hint">Не удалось загрузить Chart.js. Проверь подключение к интернету.</div>';
+    return;
+  }
+  var ctx = document.getElementById("resultsChart").getContext("2d");
+  progressChart = new Chart(ctx, {
+    type: "line",
+    data: {
+      labels: data.map(function(item) { return item.label; }),
+      datasets: [{ label: data[0].series, data: data.map(function(item) { return item.value; }),
+        borderColor: "#798e6d", backgroundColor: "rgba(121,142,109,.13)",
+        pointBackgroundColor: "#798e6d", pointRadius: 4, pointHoverRadius: 6,
+        borderWidth: 2, tension: .32, fill: true }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, interaction: { intersect: false, mode: "index" },
+      plugins: { legend: { display: false }, tooltip: { backgroundColor: "#303033", padding: 10 } },
+      scales: { x: { grid: { display: false }, ticks: { color: "#86868b", maxRotation: 0, autoSkip: true } },
+        y: { beginAtZero: false, grid: { color: "rgba(134,134,139,.14)" }, ticks: { color: "#86868b" } } } }
+  });
 }
 
 
@@ -615,44 +1453,31 @@ function tog(id) {
 // ====================================
 
 function openPost(pid) {
-
-  // Проверяем наличие ссылки
-
   if (!pid || pid === "0") {
-
     alert("Ссылка на это задание пока не добавлена.");
-
     return;
-
   }
-
-  // Формируем ссылку на конкретное сообщение
-  // приватного Telegram-канала
 
   var url = "https://t.me/c/" + CHANNEL_ID + "/" + pid;
 
-  // Открываем через Telegram Web App
-
   if (tg && tg.openTelegramLink) {
-
     try {
-
       tg.openTelegramLink(url);
-
     } catch(e) {
-
       window.open(url, "_blank");
-
     }
-
   } else {
-
-    // Открытие в обычном браузере
-
     window.open(url, "_blank");
-
   }
+}
 
+
+// ====================================
+// ОТКРЫТИЕ ВВЕДЕНИЯ
+// ====================================
+
+function openIntro() {
+  go("v4");
 }
 
 
@@ -661,6 +1486,7 @@ function openPost(pid) {
 // ====================================
 
 renderHome();
+loadUsersCounter();
 
 </script>
 
