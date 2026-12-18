@@ -1096,7 +1096,7 @@ function renderWeeks() {
     var ok = (done === 6);
 
     h +=
-      '<div class="card ' + (ok ? 'all-done' : '') +
+      '<div id="weekCard' + (w + 1) + '" class="card ' + (ok ? 'all-done' : '') +
       '" onclick="openW(' + w + ')">' +
       '<div>' +
       '<div class="title">' + (ok ? '✅ ' : '📝 ') + 'Day ' + s + "–" + e + '</div>' +
@@ -1109,6 +1109,25 @@ function renderWeeks() {
   }
 
   document.getElementById("wList").innerHTML = h;
+
+  // Плавно переводим пользователя к первой незавершённой неделе.
+  var firstIncomplete = null;
+  for (var k = 0; k < 12; k++) {
+    var startDay = k * 5 + 1;
+    var weekDone = st["w" + (k + 1)] ? 1 : 0;
+    for (var day = startDay; day <= startDay + 4; day++) {
+      if (st["d" + day]) weekDone++;
+    }
+    if (weekDone < 6) {
+      firstIncomplete = document.getElementById("weekCard" + (k + 1));
+      break;
+    }
+  }
+  if (firstIncomplete) {
+    setTimeout(function() {
+      firstIncomplete.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 100);
+  }
 }
 
 
@@ -1118,6 +1137,7 @@ function renderWeeks() {
 
 function row(id, nm, pid) {
   var ok = !!st[id];
+  var weekArg = mode === "w" ? String(wIdx + 1) : "null";
 
   return (
     '<div class="row ' + (ok ? 'on' : '') + '">' +
@@ -1126,7 +1146,7 @@ function row(id, nm, pid) {
         '<span class="nm">' + nm + '</span>' +
       '</div>' +
       '<button class="clip" type="button" ' +
-      'onclick="openPost(\'' + pid + '\')">📎</button>' +
+      'onclick="openPost(\'' + pid + '\', ' + weekArg + ')">📎</button>' +
     '</div>'
   );
 }
@@ -1162,13 +1182,12 @@ function openPre() {
 function openW(w) {
   mode = "w";
   wIdx = w;
-
   var s = w * 5 + 1;
   var e = s + 4;
   var wn = w + 1;
 
   document.getElementById("bBack").onclick =
-    function() { go("v2"); };
+    function() { clearLastOpenedWeek(); go("v2"); };
 
   document.getElementById("dTitle").innerText =
     "📝 Day " + s + "–" + e;
@@ -1242,6 +1261,18 @@ function assignItemToDate(itemId, dateKey, add) {
   }
 }
 
+function clearLastOpenedWeek() {
+  try { localStorage.removeItem("lastOpenedWeek"); } catch(e) {}
+}
+
+function weekIsComplete(weekNumber) {
+  var first = (weekNumber - 1) * 5 + 1;
+  for (var day = first; day < first + 5; day++) {
+    if (!st["d" + day]) return false;
+  }
+  return !!st["w" + weekNumber];
+}
+
 function tog(id) {
   st[id] = !st[id];
   var todayKey = localDateKey(new Date());
@@ -1249,7 +1280,10 @@ function tog(id) {
     assignItemToDate(id, todayKey, !!st[id]);
   }
   if (!saveState()) return;
-  if (mode === "pre") openPre(); else openW(wIdx);
+  if (mode === "pre") openPre(); else {
+    if (weekIsComplete(wIdx + 1)) clearLastOpenedWeek();
+    openW(wIdx);
+  }
 }
 
 // ====================================
@@ -1500,12 +1534,15 @@ function renderProgressChart() {
 // ОТКРЫТИЕ СООБЩЕНИЯ TELEGRAM
 // ====================================
 
-function openPost(pid) {
+function openPost(pid, weekNumber) {
   if (!pid || pid === "0") {
     alert("Ссылка на это задание пока не добавлена.");
     return;
   }
 
+  if (weekNumber) {
+    try { localStorage.setItem("lastOpenedWeek", String(weekNumber)); } catch(e) {}
+  }
   var url = "https://t.me/c/" + CHANNEL_ID + "/" + pid;
 
   if (tg && tg.openTelegramLink) {
@@ -1579,6 +1616,12 @@ if(questionForm){questionForm.addEventListener("submit",function(e){
 
 initializeUserStorage().then(function() {
   renderHome();
+  var savedWeek = 0;
+  try { savedWeek = Number(localStorage.getItem("lastOpenedWeek") || 0); } catch(e) {}
+  if (savedWeek >= 1 && savedWeek <= 12) {
+    if (weekIsComplete(savedWeek)) clearLastOpenedWeek();
+    else openW(savedWeek - 1);
+  }
   if (document.getElementById("v5") && document.getElementById("v5").style.display !== "none") renderStatistics();
   loadUsersCounter();
   showLatestNewsIfNeeded();
