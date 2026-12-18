@@ -575,6 +575,42 @@ body {
 .chart-wrap { position: relative; width: 100%; min-height: 240px; }
 .chart-empty { background: #f5f5f7; border: 1px solid #ececef; border-radius: 12px; padding: 18px 15px; color: #86868b; font-size: 13px; line-height: 1.5; margin-top: 14px; }
 
+
+.intro-progress { margin: 2px 0 12px; text-align:right; color:#798e6d; font-size:12px; font-weight:650; }
+.intro-entry { cursor:default; gap:10px; }
+.intro-entry .left { flex:1; min-width:0; cursor:pointer; }
+.intro-check { width:25px; height:25px; border:1.5px solid #c7c7cc; border-radius:50%; background:#fff; color:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0; cursor:pointer; }
+.intro-check.checked { background:#798e6d; border-color:#798e6d; }
+.stats-top-card { background:#f6f8f5; border:1px solid #e7ece3; border-radius:12px; padding:12px 13px; margin:12px 0 14px; }
+.stats-top-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px 10px; }
+.stats-top-item { min-width:0; }
+.stats-top-label { color:#6e8264; font-size:11px; margin-bottom:3px; }
+.stats-top-value { color:#46593d; font-size:18px; font-weight:700; font-variant-numeric:tabular-nums; }
+.stat-day { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:3px 1px; }
+.stat-day .day-number { line-height:1.2; }
+.stat-day .day-icons { min-height:12px; font-size:9px; line-height:1; letter-spacing:-2px; white-space:nowrap; }
+.stat-day.selected { outline:2px solid #a8b69e; outline-offset:1px; }
+.date-detail { margin-top:12px; padding:13px; background:#f5f5f7; border:1px solid #ececef; border-radius:12px; }
+.date-detail-title { font-weight:650; margin-bottom:9px; }
+.date-detail-list { display:grid; grid-template-columns:1fr 1fr; gap:8px; max-height:240px; overflow:auto; }
+.date-choice { display:flex; align-items:center; gap:7px; font-size:11px; color:#555; padding:6px 7px; background:#fff; border-radius:8px; }
+.date-choice input { accent-color:#798e6d; }
+.date-save { border:0; border-radius:9px; background:#798e6d; color:white; font-weight:600; padding:10px 14px; margin-top:11px; width:100%; }
+.round-card { background:#f5f5f7; border:1px solid #ececef; border-radius:12px; padding:14px; margin-bottom:9px; }
+.round-head { display:flex; justify-content:space-between; align-items:center; gap:8px; font-weight:650; }
+.round-meta { color:#86868b; font-size:11px; margin-top:5px; }
+.round-track { height:7px; background:#e5e5e9; border-radius:9px; overflow:hidden; margin-top:11px; }
+.round-fill { height:100%; background:#798e6d; border-radius:9px; }
+.round-status { color:#6e8264; font-size:11px; margin-top:7px; }
+.round-start { width:100%; border:0; border-radius:11px; background:#798e6d; color:#fff; padding:13px; font-weight:650; margin:8px 0 14px; }
+.qa-form { margin-top:12px; }
+.qa-textarea { display:block; width:100%; min-height:120px; resize:vertical; border:1px solid #e2e2e6; border-radius:11px; background:#f8f8f9; padding:12px; font:inherit; font-size:13px; outline:none; }
+.qa-textarea:focus { border-color:#9aaa90; }
+.qa-submit { width:100%; border:0; border-radius:11px; background:#798e6d; color:#fff; padding:12px; font-size:13px; font-weight:650; margin-top:9px; }
+.qa-status { min-height:18px; margin-top:8px; color:#6e8264; font-size:12px; text-align:center; }
+.qa-answers { margin-top:20px; min-height:115px; display:flex; align-items:center; justify-content:center; text-align:center; color:#86868b; background:#f5f5f7; border-radius:12px; padding:18px; font-size:13px; }
+.users-counter { line-height:1.5; }
+
 </style>
 </head>
 
@@ -608,7 +644,7 @@ body {
         <div class="sub">Перед началом программы</div>
       </div>
     </div>
-    <div class="cnt">›</div>
+    <div class="cnt" id="cIntro">0/2</div>
   </div>
 
   <div class="card" id="cardPre" onclick="openPre()">
@@ -689,30 +725,21 @@ body {
 ==================================== -->
 
 <div id="v4" style="display:none">
-
   <div class="back" onclick="go('v1')">← Назад</div>
-
-  <div class="head">
-    <h2>📖 Введение</h2>
-    <p>Перед началом программы</p>
-  </div>
-
-  <div class="card intro-link-card" onclick="openTelegramResource('https://t.me/c/4465378250/155')">
-    <div class="left">
-      <div class="ico">📖</div>
-      <div><div class="title">Введение</div><div class="sub">О программе и её правилах</div></div>
+  <div class="head"><h2>Перед началом</h2><p>Отметь материалы, которые уже прочитала.</p></div>
+  <div class="intro-progress" id="introProgress">0/2 прочитано</div>
+  <div class="card intro-entry" id="introCard1">
+    <div class="left" onclick="openTelegramResource('https://t.me')">
+      <div class="ico">📖</div><div><div class="title">Правила программы</div><div class="sub">О методике и подготовке к старту</div></div>
     </div>
-    <div class="cnt">›</div>
+    <button class="intro-check" id="introCheck1" type="button" onclick="toggleIntroRead(1)" aria-label="Отметить прочитанным"></button>
   </div>
-
-  <div class="card intro-link-card" onclick="openTelegramResource('https://t.me/c/4465378250/23')">
-    <div class="left">
-      <div class="ico">✍️</div>
-      <div><div class="title">Как записывать результаты</div><div class="sub">Инструкция по фиксации времени и баллов</div></div>
+  <div class="card intro-entry" id="introCard2">
+    <div class="left" onclick="openTelegramResource('https://t.me')">
+      <div class="ico">✍️</div><div><div class="title">Как записывать результаты</div><div class="sub">Инструкция по фиксации времени и баллов</div></div>
     </div>
-    <div class="cnt">›</div>
+    <button class="intro-check" id="introCheck2" type="button" onclick="toggleIntroRead(2)" aria-label="Отметить прочитанным"></button>
   </div>
-
 </div>
 
 
@@ -721,70 +748,18 @@ body {
 ==================================== -->
 
 <div id="v5" style="display:none">
-
   <div class="back" onclick="go('v1')">← Назад</div>
-
-  <div class="head">
-    <h2>Статистика 📊</h2>
-    <p>Отмечай выполненные дни и следи за своим прогрессом.</p>
+  <div class="head"><h2>Статистика 📊</h2><p>Календарь заполняется автоматически, когда ты выполняешь задания. Чтобы поправить дату вручную — просто нажми на неё.</p></div>
+  <div class="stats-top-card"><div class="stats-top-grid">
+    <div class="stats-top-item"><div class="stats-top-label">🔥 Ударный режим</div><div class="stats-top-value" id="statsStreak">0 дней</div></div>
+    <div class="stats-top-item"><div class="stats-top-label">📝 Уравнения</div><div class="stats-top-value" id="statsEquationCount">0 из 60</div></div>
+    <div class="stats-top-item"><div class="stats-top-label">💌 Проверки</div><div class="stats-top-value" id="statsTestCount">0 из 12</div></div>
+  </div></div>
+  <div class="stats-section"><div class="stats-section-title">Календарь занятий</div><div id="statsCalendar"></div>
+    <div class="calendar-legend"><span>📝 — уравнения</span><span>💌 — тестирование</span></div>
+    <div id="dateDetailHost"></div>
   </div>
-
-  <div class="stats-section">
-    <div class="stats-section-title">Календарь занятий</div>
-    <div id="statsCalendar"></div>
-
-    <div class="calendar-legend">
-      <span class="legend-dot"></span>
-      <span>День выполнен</span>
-      <span style="margin-left:8px">·</span>
-      <span>Нажми на день, чтобы изменить отметку</span>
-    </div>
-
-    <button class="stats-save" id="saveStatsBtn"
-      type="button" onclick="saveCalendarChanges()">
-      Сохранить изменения
-    </button>
-    <div class="stats-hint" id="statsSaveHint">
-      Отмечай даты занятий вручную или выполняй ежедневные задания — сегодняшняя дата отметится автоматически.
-    </div>
-  </div>
-
-  <div class="stats-summary">
-    <div class="stats-section-title">Твой прогресс</div>
-    <div class="stats-summary-grid">
-      <div class="stats-metric">
-        <div class="stats-metric-value" id="statsDone">0</div>
-        <div class="stats-metric-label">Пройдено</div>
-      </div>
-      <div class="stats-metric">
-        <div class="stats-metric-value" id="statsLeft">60</div>
-        <div class="stats-metric-label">Осталось</div>
-      </div>
-      <div class="stats-metric">
-        <div class="stats-metric-value" id="statsPercent">0%</div>
-        <div class="stats-metric-label">Прогресс</div>
-      </div>
-    </div>
-    <div class="stats-progress-track">
-      <div class="stats-progress-fill" id="statsProgressFill"></div>
-    </div>
-    <div class="streak-card">
-      <div><div class="stats-section-title" style="margin:0 0 2px">Ударный режим 🔥</div><div class="stats-hint" style="margin:0">Календарные дни подряд без пропусков</div></div>
-      <div class="streak-value" id="statsStreak">0 дней</div>
-    </div>
-  </div>
-
-  <button class="cycles-toggle" id="cyclesToggle"
-    type="button" onclick="toggleCycles()"
-    aria-expanded="false">
-    <span>Прохождения по циклам</span>
-    <span class="arrow">›</span>
-  </button>
-
-  <div class="cycles-list" id="cyclesList"></div>
-
   <div class="users-counter" id="usersCounter" aria-live="polite"></div>
-
 </div>
 
 
@@ -819,14 +794,25 @@ body {
     <p>Ответы на вопросы о программе.</p>
   </div>
 
-  <div class="placeholder">
-    <div class="placeholder-message">
-      Здесь появится раздел с вопросами и ответами.
-    </div>
-  </div>
+  <form class="qa-form" id="questionForm">
+    <textarea class="qa-textarea" name="message" required placeholder="Напиши свой вопрос анонимно..."></textarea>
+    <button class="qa-submit" type="submit">Отправить вопрос</button>
+    <div class="qa-status" id="qaStatus" aria-live="polite"></div>
+  </form>
+  <div class="qa-answers">Здесь появятся ответы на ваши вопросы 💛</div>
+  <!-- СЮДА ДОБАВЛЯТЬ ВОПРОСЫ И ОТВЕТЫ -->
 
 </div>
 
+
+<!-- ====================================
+     ПОВТОРНОЕ ПРОХОЖДЕНИЕ
+==================================== -->
+<div id="v8" style="display:none">
+  <div class="back" onclick="go('v1')">← Назад</div>
+  <div class="head"><h2>Повторное прохождение 🔄</h2></div>
+  <div id="roundsContent"></div>
+</div>
 
 <!-- ====================================
      БОКОВАЯ ВЫЕЗЖАЮЩАЯ ПАНЕЛЬ
@@ -855,18 +841,11 @@ body {
       <span class="arrow">›</span>
     </button>
 
-    <button class="drawer-item"
-      type="button"
-      onclick="openMenuPage('v6')">
-      <span>Мой прогресс графиком 📈</span>
-      <span class="arrow">›</span>
+    <button class="drawer-item" type="button" onclick="openMenuPage('v7')">
+      <span>Вопрос/ответ 💛</span><span class="arrow">›</span>
     </button>
-
-    <button class="drawer-item"
-      type="button"
-      onclick="openMenuPage('v7')">
-      <span>Вопрос/ответ 💛</span>
-      <span class="arrow">›</span>
+    <button class="drawer-item" type="button" onclick="openMenuPage('v8')">
+      <span>Повторное прохождение 🔄</span><span class="arrow">›</span>
     </button>
 
   </div>
@@ -976,7 +955,7 @@ document.addEventListener("keydown", function(e) {
 // ====================================
 
 function go(id) {
-  var views = ["v1", "v2", "v3", "v4", "v5", "v6", "v7"];
+  var views = ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8"];
 
   for (var i = 0; i < views.length; i++) {
     document.getElementById(views[i]).style.display =
@@ -984,6 +963,8 @@ function go(id) {
   }
 
   if (id === "v1") renderHome();
+  if (id === "v4") renderIntro();
+  if (id === "v8") renderRounds();
   if (id === "v2") renderWeeks();
   if (id === "v5") renderStatistics();
   if (id === "v6") renderProgressChart();
@@ -997,6 +978,13 @@ function go(id) {
 // ====================================
 
 function renderHome() {
+  var introDone = (st.introRead1 ? 1 : 0) + (st.introRead2 ? 1 : 0);
+  var introCount = document.getElementById("cIntro");
+  introCount.innerText = introDone + "/2";
+  introCount.className = "cnt" + (introDone === 2 ? " done" : "");
+  var introCard = document.querySelector('#v1 .card[onclick="openIntro()"]');
+  if (introCard) introCard.className = "card" + (introDone === 2 ? " all-done" : "");
+
   var p = st["pre"] ? 1 : 0;
   var ep = document.getElementById("cPre");
 
@@ -1163,44 +1151,52 @@ function localDateKey(date) {
   return y + "-" + m + "-" + d;
 }
 
-function tog(id) {
-  st[id] = !st[id];
-
-  // При отметке ежедневного задания привязываем занятие к сегодняшней дате.
-  if (/^d([1-9]|[1-5][0-9]|60)$/.test(id)) {
-    var todayKey = localDateKey(new Date());
-    if (st[id]) st["cal_" + todayKey] = true;
-    else {
-      var anotherDoneToday = false;
-      for (var n = 1; n <= 60; n++) {
-        if (n !== Number(id) && st["d" + n]) { anotherDoneToday = true; break; }
-      }
-      if (!anotherDoneToday) delete st["cal_" + todayKey];
-    }
-  }
-
-  try { localStorage.setItem("jp_kh", JSON.stringify(st)); } catch(e) {}
-
-  if (mode === "pre") openPre();
-  else openW(wIdx);
+function saveState() {
+  try { localStorage.setItem("jp_kh", JSON.stringify(st)); return true; }
+  catch(e) { alert("Не удалось сохранить изменения. Проверь настройки хранилища браузера."); return false; }
 }
 
+function getDateItems(dateKey) {
+  var value = st["calItems_" + dateKey];
+  if (Array.isArray(value)) return value.slice();
+  // Совместимость со старыми календарными отметками.
+  if (st["cal_" + dateKey]) return ["manual"];
+  return [];
+}
+
+function assignItemToDate(itemId, dateKey, add) {
+  var items = getDateItems(dateKey);
+  var index = items.indexOf(itemId);
+  if (add && index < 0) items.push(itemId);
+  if (!add && index >= 0) items.splice(index, 1);
+  if (items.length) {
+    st["calItems_" + dateKey] = items;
+    st["cal_" + dateKey] = true;
+  } else {
+    delete st["calItems_" + dateKey];
+    delete st["cal_" + dateKey];
+  }
+}
+
+function tog(id) {
+  st[id] = !st[id];
+  var todayKey = localDateKey(new Date());
+  if (/^d([1-9]|[1-5][0-9]|60)$/.test(id) || /^w([1-9]|1[0-2])$/.test(id)) {
+    assignItemToDate(id, todayKey, !!st[id]);
+  }
+  if (!saveState()) return;
+  if (mode === "pre") openPre(); else openW(wIdx);
+}
 
 // ====================================
-// СТАТИСТИКА: КАЛЕНДАРЬ ПО РЕАЛЬНЫМ ДАТАМ
-// Календарные отметки хранятся в jp_kh как cal_YYYY-MM-DD.
+// СТАТИСТИКА: КАЛЕНДАРЬ И ДЕТАЛИ ДАТЫ
 // ====================================
 
 function renderStatistics() {
-  try { st = JSON.parse(localStorage.getItem("jp_kh") || "{}"); }
-  catch(e) { st = {}; }
-  calendarDraft = {};
-  Object.keys(st).forEach(function(key) {
-    if (key.indexOf("cal_") === 0) calendarDraft[key.slice(4)] = !!st[key];
-  });
+  try { st = JSON.parse(localStorage.getItem("jp_kh") || "{}"); } catch(e) { st = {}; }
   renderCalendar();
   renderStatsSummary();
-  renderCycleBreakdown();
+  document.getElementById("dateDetailHost").innerHTML = "";
 }
 
 function changeCalendarMonth(offset) {
@@ -1209,117 +1205,122 @@ function changeCalendarMonth(offset) {
 }
 
 function renderCalendar() {
-  var year = calendarMonth.getFullYear();
-  var month = calendarMonth.getMonth();
-  var first = new Date(year, month, 1);
-  var daysInMonth = new Date(year, month + 1, 0).getDate();
-  var mondayOffset = (first.getDay() + 6) % 7;
-  var todayKey = localDateKey(new Date());
+  var year = calendarMonth.getFullYear(), month = calendarMonth.getMonth();
+  var first = new Date(year, month, 1), daysInMonth = new Date(year, month + 1, 0).getDate();
+  var mondayOffset = (first.getDay() + 6) % 7, todayKey = localDateKey(new Date());
   var monthName = first.toLocaleDateString("ru-RU", { month: "long", year: "numeric" });
-  var html = '<div class="calendar-month-nav">' +
-    '<button type="button" class="month-arrow" onclick="changeCalendarMonth(-1)" aria-label="Предыдущий месяц">‹</button>' +
-    '<div class="calendar-month-name">' + monthName + '</div>' +
-    '<button type="button" class="month-arrow" onclick="changeCalendarMonth(1)" aria-label="Следующий месяц">›</button>' +
-    '</div><div class="calendar-grid">';
-  var weekdays = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
-  weekdays.forEach(function(day) { html += '<div class="calendar-weekday">' + day + '</div>'; });
-  for (var blank = 0; blank < mondayOffset; blank++) html += '<button class="stat-day other-month" tabindex="-1" aria-hidden="true"></button>';
-  for (var day = 1; day <= daysInMonth; day++) {
-    var date = new Date(year, month, day);
-    var key = localDateKey(date);
-    var done = !!calendarDraft[key];
-    var isToday = key === todayKey;
-    var future = date > new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
-    html += '<button type="button" class="stat-day ' + (done ? 'completed ' : '') +
-      (isToday ? 'today ' : '') + (future ? 'future' : '') +
-      '" aria-pressed="' + done + '" aria-label="' + day + ' ' + monthName + (done ? ', выполнено' : '') +
-      '" onclick="toggleCalendarDate(&quot;' + key + '&quot;)">' + day + '</button>';
+  var html = '<div class="calendar-month-nav"><button type="button" class="month-arrow" onclick="changeCalendarMonth(-1)" aria-label="Предыдущий месяц">‹</button><div class="calendar-month-name">' + monthName + '</div><button type="button" class="month-arrow" onclick="changeCalendarMonth(1)" aria-label="Следующий месяц">›</button></div><div class="calendar-grid">';
+  ["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].forEach(function(day) { html += '<div class="calendar-weekday">' + day + '</div>'; });
+  for (var b=0;b<mondayOffset;b++) html += '<div></div>';
+  for (var day=1; day<=daysInMonth; day++) {
+    var key=localDateKey(new Date(year,month,day)), items=getDateItems(key);
+    var hasDaily=items.some(function(x){return /^d\d+$/.test(x);});
+    var hasTest=items.some(function(x){return /^w\d+$/.test(x);});
+    var done=items.length>0, selected=selectedCalendarDate===key;
+    html += '<button type="button" class="stat-day ' + (done?'completed ':'') + (key===todayKey?'today ':'') + (selected?'selected':'') + '" data-date="'+key+'" onclick="openDateDetail(this.dataset.date)" aria-label="'+day+' '+monthName+'">' +
+      '<span class="day-number">'+day+'</span><span class="day-icons">'+(hasDaily?'📝':'')+(hasTest?'💌':'')+'</span></button>';
   }
-  var totalCells = mondayOffset + daysInMonth;
-  var trailing = (7 - (totalCells % 7)) % 7;
-  for (var tail = 0; tail < trailing; tail++) html += '<button class="stat-day other-month" tabindex="-1" aria-hidden="true"></button>';
   html += '</div>';
-  document.getElementById("statsCalendar").innerHTML = html;
+  document.getElementById("statsCalendar").innerHTML=html;
 }
 
-function toggleCalendarDate(key) {
-  calendarDraft[key] = !calendarDraft[key];
+var selectedCalendarDate = null;
+var dateDetailDraft = [];
+function openDateDetail(dateKey) {
+  selectedCalendarDate=dateKey;
+  dateDetailDraft=getDateItems(dateKey).filter(function(x){return x!=="manual";});
   renderCalendar();
-  document.getElementById("statsSaveHint").innerText = "Есть несохранённые изменения. Нажми «Сохранить изменения».";
+  var date=new Date(dateKey+"T00:00:00");
+  var title=date.toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"});
+  var html='<div class="date-detail"><div class="date-detail-title">'+title+' · Задания</div><div class="date-detail-list">';
+  for(var d=1;d<=60;d++) html+='<label class="date-choice"><input type="checkbox" '+(dateDetailDraft.indexOf("d"+d)>=0?'checked':'')+' onchange="toggleDateItem(\'d'+d+'\',this.checked)"> 📝 День '+d+'</label>';
+  for(var w=1;w<=12;w++) html+='<label class="date-choice"><input type="checkbox" '+(dateDetailDraft.indexOf("w"+w)>=0?'checked':'')+' onchange="toggleDateItem(\'w'+w+'\',this.checked)"> 💌 Тест '+w+'</label>';
+  html+='</div><button class="date-save" type="button" onclick="saveDateDetail()">Сохранить</button></div>';
+  document.getElementById("dateDetailHost").innerHTML=html;
 }
-
-function saveCalendarChanges() {
-  Object.keys(st).forEach(function(key) {
-    if (key.indexOf("cal_") === 0) delete st[key];
-  });
-  Object.keys(calendarDraft).forEach(function(dateKey) {
-    if (calendarDraft[dateKey]) st["cal_" + dateKey] = true;
-  });
-  try { localStorage.setItem("jp_kh", JSON.stringify(st)); }
-  catch(e) { alert("Не удалось сохранить изменения. Проверь настройки хранилища браузера."); return; }
-  renderCalendar();
-  renderStatsSummary();
-  renderCycleBreakdown();
-  renderHome();
-  document.getElementById("statsSaveHint").innerText = "Изменения сохранены.";
+function toggleDateItem(id, checked) {
+  var i=dateDetailDraft.indexOf(id);
+  if(checked && i<0) dateDetailDraft.push(id);
+  if(!checked && i>=0) dateDetailDraft.splice(i,1);
 }
-
+function saveDateDetail() {
+  var old=getDateItems(selectedCalendarDate).filter(function(x){return x!=="manual";});
+  old.forEach(function(id){ if(dateDetailDraft.indexOf(id)<0) { if(!isItemAssignedElsewhere(id,selectedCalendarDate)) st[id]=false; } });
+  dateDetailDraft.forEach(function(id){ st[id]=true; });
+  if(dateDetailDraft.length) {
+    st["calItems_"+selectedCalendarDate]=dateDetailDraft.slice(); st["cal_"+selectedCalendarDate]=true;
+  } else { delete st["calItems_"+selectedCalendarDate]; delete st["cal_"+selectedCalendarDate]; }
+  if(!saveState()) return;
+  renderCalendar(); renderStatsSummary(); renderHome();
+  openDateDetail(selectedCalendarDate);
+}
+function isItemAssignedElsewhere(itemId, exceptDate) {
+  return Object.keys(st).some(function(k){return k.indexOf("calItems_")===0 && k.slice(9)!==exceptDate && Array.isArray(st[k]) && st[k].indexOf(itemId)>=0;});
+}
 function getCalendarDates() {
-  var dates = {};
-  Object.keys(st).forEach(function(key) {
-    if (key.indexOf("cal_") === 0 && st[key]) dates[key.slice(4)] = true;
+  var dates={};
+  Object.keys(st).forEach(function(key){
+    if(key.indexOf("calItems_")===0 && Array.isArray(st[key]) && st[key].length) dates[key.slice(9)]=true;
+    else if(key.indexOf("cal_")===0 && key.indexOf("calItems_")!==0 && st[key]) dates[key.slice(4)]=true;
   });
   return dates;
 }
-
 function calculateStreak() {
-  var dates = getCalendarDates();
-  var cursor = new Date();
-  cursor.setHours(0, 0, 0, 0);
-  var todayKey = localDateKey(cursor);
-  // Если сегодня ещё не занимались, серия может продолжаться со вчерашнего дня.
-  if (!dates[todayKey]) cursor.setDate(cursor.getDate() - 1);
-  var count = 0;
-  while (dates[localDateKey(cursor)]) {
-    count++;
-    cursor.setDate(cursor.getDate() - 1);
-  }
-  return count;
+  var dates=getCalendarDates(), cursor=new Date(); cursor.setHours(0,0,0,0);
+  if(!dates[localDateKey(cursor)]) cursor.setDate(cursor.getDate()-1);
+  var count=0; while(dates[localDateKey(cursor)]) {count++;cursor.setDate(cursor.getDate()-1);} return count;
 }
-
 function renderStatsSummary() {
-  var completed = Object.keys(getCalendarDates()).length;
-  var remaining = Math.max(0, 60 - completed);
-  var percent = Math.min(100, Math.round((completed / 60) * 100));
-  document.getElementById("statsDone").innerText = completed;
-  document.getElementById("statsLeft").innerText = remaining;
-  document.getElementById("statsPercent").innerText = percent + "%";
-  document.getElementById("statsProgressFill").style.width = percent + "%";
-  document.getElementById("statsStreak").innerText = calculateStreak() + " дн.";
+  var daily=0, tests=0;
+  for(var d=1;d<=60;d++) if(st["d"+d]) daily++;
+  for(var w=1;w<=12;w++) if(st["w"+w]) tests++;
+  document.getElementById("statsStreak").innerText=calculateStreak()+" дн.";
+  document.getElementById("statsEquationCount").innerText=daily+" из 60";
+  document.getElementById("statsTestCount").innerText=tests+" из 12";
 }
 
-function renderCycleBreakdown() {
-  var html = "";
-  for (var week = 1; week <= 12; week++) {
-    var firstDay = (week - 1) * 5 + 1;
-    var completedDays = 0;
-    for (var day = firstDay; day < firstDay + 5; day++) if (st["d" + day]) completedDays++;
-    var testDone = !!st["w" + week];
-    html += '<div class="cycle-row"><span class="cycle-name">Неделя ' + week + '</span>' +
-      '<span class="cycle-detail">' + completedDays + '/5 дней · тест ' +
-      (testDone ? '✓ выполнен' : 'не выполнен') + '</span></div>';
-  }
-  document.getElementById("cyclesList").innerHTML = html;
+// ====================================
+// ВВЕДЕНИЕ: ОТМЕТКИ ПРОЧИТАНО
+// ====================================
+function renderIntro() {
+  [1,2].forEach(function(n){
+    var done=!!st["introRead"+n], button=document.getElementById("introCheck"+n), card=document.getElementById("introCard"+n);
+    button.classList.toggle("checked",done); button.textContent=done?"✓":""; button.setAttribute("aria-pressed",String(done));
+    card.classList.toggle("all-done",done);
+  });
+  var count=(st.introRead1?1:0)+(st.introRead2?1:0);
+  document.getElementById("introProgress").innerText=count+"/2 прочитано";
+}
+function toggleIntroRead(n) {
+  st["introRead"+n]=!st["introRead"+n];
+  if(saveState()){renderIntro();renderHome();}
 }
 
-function toggleCycles() {
-  var list = document.getElementById("cyclesList");
-  var button = document.getElementById("cyclesToggle");
-  var isOpen = list.classList.toggle("open");
-  button.classList.toggle("open", isOpen);
-  button.setAttribute("aria-expanded", String(isOpen));
+// ====================================
+// ПОВТОРНЫЕ ПРОХОЖДЕНИЯ
+// ====================================
+function getRoundHistory(){return Array.isArray(st.roundHistory)?st.roundHistory:[];}
+function currentRoundCompleted(){for(var d=1;d<=60;d++)if(!st["d"+d])return false;return true;}
+function renderRounds(){
+  var history=getRoundHistory(), done=0;
+  for(var d=1;d<=60;d++)if(st["d"+d])done++;
+  var html='';
+  history.forEach(function(item,i){var pct=Math.round((Number(item.daysDone)||60)/60*100);html+='<div class="round-card"><div class="round-head"><span>'+(i===0?'Первое прохождение':'Прохождение '+(i+1))+'</span><span>'+(item.daysDone||60)+'/60</span></div><div class="round-track"><div class="round-fill" style="width:'+pct+'%"></div></div><div class="round-status">Завершено · '+(item.completedAt||'')+'</div></div>';});
+  var label=history.length===0?'Первое прохождение':'Прохождение '+(history.length+1);
+  var completed=currentRoundCompleted();
+  html+='<div class="round-card"><div class="round-head"><span>'+label+'</span><span>'+done+'/60</span></div><div class="round-track"><div class="round-fill" style="width:'+(done/60*100)+'%"></div></div><div class="round-status">'+(completed?'Завершено':'В процессе')+'</div></div>';
+  if(completed) html+='<button class="round-start" type="button" onclick="startNextRound()">Начать следующее прохождение</button>';
+  document.getElementById("roundsContent").innerHTML=html;
 }
-
+function startNextRound(){
+  if(!currentRoundCompleted())return;
+  var history=getRoundHistory();
+  history.push({daysDone:60,testsDone:(function(){var n=0;for(var w=1;w<=12;w++)if(st["w"+w])n++;return n;})(),completedAt:new Date().toLocaleDateString("ru-RU")});
+  st.roundHistory=history;
+  for(var d=1;d<=60;d++)delete st["d"+d];
+  for(var w=1;w<=12;w++)delete st["w"+w];
+  if(saveState()){renderHome();renderRounds();}
+}
 
 // ====================================
 // ОБЩИЙ СЧЁТЧИК ПОЛЬЗОВАТЕЛЕЙ
@@ -1331,62 +1332,29 @@ var USER_COUNTER_NAMESPACE = "japanese-equations-tracker";
 var USER_COUNTER_KEY = "all-users";
 var USER_COUNTER_MARKER = "jp_kh_user_counted_v1";
 
-function showUsersCounter(value) {
-  if (typeof value !== "number" || !isFinite(value) || value < 0) return;
-
-  var box = document.getElementById("usersCounter");
-  box.innerText = "👥 Нас уже: " + Math.floor(value).toLocaleString("ru-RU") + " чел.";
-  box.style.display = "block";
+function showUsersCounter(total, personal) {
+  if (typeof total !== "number" || !isFinite(total) || total < 0) return;
+  var box=document.getElementById("usersCounter");
+  box.innerText="👥 Всего участников: "+Math.floor(total).toLocaleString("ru-RU")+" · Ты "+Math.floor(personal).toLocaleString("ru-RU")+"-й 💛";
+  box.style.display="block";
 }
-
 function loadUsersCounter() {
-  var alreadyCounted = false;
-
+  var personal=null, already=false;
   try {
-    alreadyCounted = localStorage.getItem(USER_COUNTER_MARKER) === "1";
-  } catch(e) {
-    // Без localStorage не выполняем инкремент, чтобы не считать
-    // каждое обновление страницы новым пользователем.
-    return;
-  }
-
-  var baseUrl = "https://counterapi.com/api/" +
-    encodeURIComponent(USER_COUNTER_NAMESPACE) + "/view/" +
-    encodeURIComponent(USER_COUNTER_KEY);
-
-  var url = alreadyCounted
-    ? baseUrl + "?readOnly=true"
-    : baseUrl;
-
-  fetch(url, { method: "GET", cache: "no-store" })
-    .then(function(response) {
-      if (!response.ok) throw new Error("Counter API unavailable");
-      return response.json();
-    })
-    .then(function(data) {
-      if (!data || typeof data.value !== "number") {
-        throw new Error("Invalid counter response");
-      }
-
-      if (!alreadyCounted) {
-        try {
-          localStorage.setItem(USER_COUNTER_MARKER, "1");
-        } catch(e) {}
-      }
-
-      showUsersCounter(data.value);
-    })
-    .catch(function() {
-      // Если первое увеличение не удалось, разрешаем повторную попытку
-      // при следующем открытии приложения. Блок остаётся скрытым.
-      if (!alreadyCounted) {
-        try {
-          localStorage.removeItem(USER_COUNTER_MARKER);
-        } catch(e) {}
-      }
-    });
+    var savedNumber=localStorage.getItem("myUserNumber");
+    personal=savedNumber===null?null:Number(savedNumber);
+    // Сохраняем старую отметку из предыдущей версии, чтобы не увеличить счётчик повторно.
+    already=localStorage.getItem(USER_COUNTER_MARKER)==="1";
+  } catch(e){return;}
+  var base="https://counterapi.com/api/"+encodeURIComponent(USER_COUNTER_NAMESPACE)+"/view/"+encodeURIComponent(USER_COUNTER_KEY);
+  fetch(already?base+"?readOnly=true":base,{method:"GET",cache:"no-store"})
+    .then(function(r){if(!r.ok)throw new Error("Counter API unavailable");return r.json();})
+    .then(function(data){if(!data||typeof data.value!=="number")throw new Error("Invalid counter response");
+      if(!already){personal=data.value;localStorage.setItem("myUserNumber",String(personal));localStorage.setItem(USER_COUNTER_MARKER,"1");}
+      else if(personal===null || !isFinite(personal) || personal<=0){personal=data.value;localStorage.setItem("myUserNumber",String(personal));}
+      showUsersCounter(data.value,personal);
+    }).catch(function(){ /* При сбое плашка остаётся скрытой. */ });
 }
-
 
 // ====================================
 // TELEGRAM-ССЫЛКИ И ГРАФИК РЕЗУЛЬТАТОВ
@@ -1484,6 +1452,21 @@ function openIntro() {
 // ====================================
 // ЗАПУСК ПРИЛОЖЕНИЯ
 // ====================================
+
+
+// АНОНИМНАЯ ОТПРАВКА ВОПРОСОВ
+var questionForm=document.getElementById("questionForm");
+if(questionForm){questionForm.addEventListener("submit",function(e){
+  e.preventDefault();
+  var status=document.getElementById("qaStatus"), textarea=questionForm.querySelector('textarea[name="message"]');
+  var submit=questionForm.querySelector('button[type="submit"]');
+  if(!textarea.value.trim()){textarea.focus();return;}
+  submit.disabled=true; status.textContent="Отправляем…";
+  fetch("https://formspree.io/f/xrpkakla",{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify({message:textarea.value.trim()})})
+    .then(function(response){if(!response.ok)throw new Error("Send failed");textarea.value="";status.textContent="Спасибо! Твой вопрос отправлен анонимно 💛";})
+    .catch(function(){status.textContent="Не удалось отправить, попробуй ещё раз";})
+    .finally(function(){submit.disabled=false;});
+});}
 
 renderHome();
 loadUsersCounter();
