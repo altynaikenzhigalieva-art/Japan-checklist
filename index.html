@@ -612,6 +612,21 @@ body {
 .qa-answers { margin-top:20px; min-height:115px; display:flex; align-items:center; justify-content:center; text-align:center; color:#86868b; background:#f5f5f7; border-radius:12px; padding:18px; font-size:13px; }
 .users-counter { line-height:1.5; }
 
+/* Карточки материалов перед началом — поведение как у строк заданий */
+.intro-task-row { display:flex; align-items:center; gap:8px; padding:11px 4px; margin-bottom:7px; border:1px solid transparent; border-radius:10px; transition:background .2s; }
+.intro-task-row .tleft { min-width:0; }
+.intro-task-row .nm { text-decoration:none !important; }
+.intro-task-row.on { background:#edf2ea; border-color:#dce5d6; }
+.intro-task-row.on .nm { color:#46593d; text-decoration:none !important; }
+.intro-task-row .clip { flex-shrink:0; }
+
+/* Уведомление о новых днях */
+.news-overlay { position:fixed; inset:0; z-index:2000; display:none; align-items:center; justify-content:center; padding:22px; background:rgba(0,0,0,.38); }
+.news-overlay.open { display:flex; }
+.news-modal { width:100%; max-width:330px; padding:23px 20px 18px; border:1px solid #e7ece3; border-radius:16px; background:#fff; box-shadow:0 12px 40px rgba(0,0,0,.14); text-align:center; }
+.news-text { color:#46593d; font-size:15px; line-height:1.55; font-weight:600; white-space:pre-wrap; }
+.news-close { width:100%; margin-top:18px; padding:12px; border:0; border-radius:10px; background:#798e6d; color:#fff; font-size:14px; font-weight:650; cursor:pointer; }
+
 </style>
 </head>
 
@@ -729,17 +744,19 @@ body {
   <div class="back" onclick="go('v1')">← Назад</div>
   <div class="head"><h2>Перед началом</h2><p>Отметь материалы, которые уже прочитала.</p></div>
   <div class="intro-progress" id="introProgress">0/2 прочитано</div>
-  <div class="card intro-entry" id="introCard1">
-    <div class="left" onclick="openTelegramResource('https://t.me')">
-      <div class="ico">📖</div><div><div class="title">Правила программы</div><div class="sub">О методике и подготовке к старту</div></div>
+  <div class="intro-task-row" id="introCard1">
+    <div class="tleft" onclick="toggleIntroRead(1)">
+      <div class="chk" id="introCheck1"></div>
+      <span class="nm">Правила программы</span>
     </div>
-    <button class="intro-check" id="introCheck1" type="button" onclick="toggleIntroRead(1)" aria-label="Отметить прочитанным"></button>
+    <button class="clip" type="button" onclick="openTelegramResource('https://t.me/c/4465378250/155')" aria-label="Открыть правила">📎</button>
   </div>
-  <div class="card intro-entry" id="introCard2">
-    <div class="left" onclick="openTelegramResource('https://t.me')">
-      <div class="ico">✍️</div><div><div class="title">Как записывать результаты</div><div class="sub">Инструкция по фиксации времени и баллов</div></div>
+  <div class="intro-task-row" id="introCard2">
+    <div class="tleft" onclick="toggleIntroRead(2)">
+      <div class="chk" id="introCheck2"></div>
+      <span class="nm">Как записывать результаты</span>
     </div>
-    <button class="intro-check" id="introCheck2" type="button" onclick="toggleIntroRead(2)" aria-label="Отметить прочитанным"></button>
+    <button class="clip" type="button" onclick="openTelegramResource('https://t.me')" aria-label="Открыть инструкцию">📎</button>
   </div>
 </div>
 
@@ -854,8 +871,17 @@ body {
 
 </div>
 
+<div class="news-overlay" id="newsOverlay" role="dialog" aria-modal="true" aria-labelledby="newsMessage">
+  <div class="news-modal">
+    <div class="news-text" id="newsMessage"></div>
+    <button class="news-close" type="button" onclick="closeLatestNews()">Супер 💛</button>
+  </div>
+</div>
 
 <script>
+
+const LATEST_NEWS_ID = "day43";
+const LATEST_NEWS_TEXT = "Добавлены в ежедневные уравнения: День 43 💛";
 
 // ====================================
 // TELEGRAM
@@ -1320,9 +1346,10 @@ function renderStatsSummary() {
 // ====================================
 function renderIntro() {
   [1,2].forEach(function(n){
-    var done=!!st["introRead"+n], button=document.getElementById("introCheck"+n), card=document.getElementById("introCard"+n);
-    button.classList.toggle("checked",done); button.textContent=done?"✓":""; button.setAttribute("aria-pressed",String(done));
-    card.classList.toggle("all-done",done);
+    var done=!!st["introRead"+n], check=document.getElementById("introCheck"+n), card=document.getElementById("introCard"+n);
+    check.textContent=done?"✓":"";
+    check.classList.toggle("on",done);
+    card.classList.toggle("on",done);
   });
   var count=(st.introRead1?1:0)+(st.introRead2?1:0);
   document.getElementById("introProgress").innerText=count+"/2 прочитано";
@@ -1500,6 +1527,35 @@ function openIntro() {
 
 
 // ====================================
+// УВЕДОМЛЕНИЕ О НОВЫХ ДНЯХ
+// ====================================
+var latestNewsStorageKey = "jp_kh_latest_news_id";
+function closeLatestNews() {
+  var overlay=document.getElementById("newsOverlay");
+  if(overlay) overlay.classList.remove("open");
+  try { localStorage.setItem(latestNewsStorageKey,LATEST_NEWS_ID); } catch(e) {}
+  if(cloudStorage && cloudReady) cloudSet(latestNewsStorageKey,LATEST_NEWS_ID);
+}
+function showLatestNewsIfNeeded() {
+  var localSeen=null;
+  try { localSeen=localStorage.getItem(latestNewsStorageKey); } catch(e) {}
+  cloudGet(latestNewsStorageKey).then(function(cloudSeen){
+    if(cloudSeen===LATEST_NEWS_ID || localSeen===LATEST_NEWS_ID) {
+      if(cloudSeen===LATEST_NEWS_ID && localSeen!==LATEST_NEWS_ID) { try { localStorage.setItem(latestNewsStorageKey,LATEST_NEWS_ID); } catch(e) {} }
+      return;
+    }
+    var message=document.getElementById("newsMessage"), overlay=document.getElementById("newsOverlay");
+    if(message) message.textContent=LATEST_NEWS_TEXT;
+    if(overlay) overlay.classList.add("open");
+  }).catch(function(){
+    if(localSeen!==LATEST_NEWS_ID) {
+      document.getElementById("newsMessage").textContent=LATEST_NEWS_TEXT;
+      document.getElementById("newsOverlay").classList.add("open");
+    }
+  });
+}
+
+// ====================================
 // ЗАПУСК ПРИЛОЖЕНИЯ
 // ====================================
 
@@ -1522,6 +1578,7 @@ initializeUserStorage().then(function() {
   renderHome();
   if (document.getElementById("v5") && document.getElementById("v5").style.display !== "none") renderStatistics();
   loadUsersCounter();
+  showLatestNewsIfNeeded();
 });
 
 </script>
