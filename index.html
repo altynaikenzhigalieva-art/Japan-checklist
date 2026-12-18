@@ -1360,13 +1360,12 @@ function startNextRound(){
 
 // ====================================
 // ОБЩИЙ СЧЁТЧИК ПОЛЬЗОВАТЕЛЕЙ
-// CounterAPI.com: публичный API без ключа.
-// Один браузер учитывается один раз через localStorage.
+// Abacus: /hit увеличивает счётчик, /get только читает его.
+// Личный номер хранится в Telegram CloudStorage и localStorage.
 // ====================================
 
 var USER_COUNTER_NAMESPACE = "japanese-equations-tracker";
 var USER_COUNTER_KEY = "all-users";
-var USER_COUNTER_MARKER = "jp_kh_user_counted_v1";
 
 function showUsersCounter(total, personal) {
   var box=document.getElementById("usersCounter");
@@ -1379,29 +1378,30 @@ function showUsersCounter(total, personal) {
   box.style.display="block";
 }
 function loadUsersCounter() {
-  var base="https://counterapi.com/api/"+encodeURIComponent(USER_COUNTER_NAMESPACE)+"/view/"+encodeURIComponent(USER_COUNTER_KEY);
+  var api="https://abacus.jasoncameron.dev";
+  var hitUrl=api+"/hit/"+encodeURIComponent(USER_COUNTER_NAMESPACE)+"/"+encodeURIComponent(USER_COUNTER_KEY);
+  var getUrl=api+"/get/"+encodeURIComponent(USER_COUNTER_NAMESPACE)+"/"+encodeURIComponent(USER_COUNTER_KEY);
   var cloudNumberPromise=cloudStorage ? cloudGet("myUserNumber") : Promise.resolve(null);
   cloudNumberPromise.then(function(cloudNumber) {
-    var personal=null, already=false;
+    var personal=null;
     try {
       var localNumber=localStorage.getItem("myUserNumber");
       personal=cloudNumber ? Number(cloudNumber) : (localNumber===null?null:Number(localNumber));
-      already=personal!==null && isFinite(personal) && personal>0;
-      // Поддержка ранее сохранённого локального маркера старой версии.
-      if (!already && localStorage.getItem(USER_COUNTER_MARKER)==="1") already=true;
     } catch(e) {}
-    return fetch(already?base+"?readOnly=true":base,{method:"GET",cache:"no-store"})
-      .then(function(r){if(!r.ok)throw new Error("Counter API unavailable");return r.json();})
+    var hasPersonal=personal!==null && isFinite(personal) && personal>0;
+    return fetch(hasPersonal?getUrl:hitUrl,{method:"GET",cache:"no-store"})
+      .then(function(r){if(!r.ok)throw new Error("Abacus unavailable");return r.json();})
       .then(function(data){
-        if(!data||typeof data.value!=="number")throw new Error("Invalid counter response");
-        if(!already) personal=data.value;
+        if(!data || typeof data.value!=="number" || !isFinite(data.value) || data.value<0) throw new Error("Invalid Abacus response");
+        if(!hasPersonal) personal=data.value;
         if(personal===null || !isFinite(personal) || personal<=0) personal=data.value;
-        try { localStorage.setItem("myUserNumber",String(personal)); localStorage.setItem(USER_COUNTER_MARKER,"1"); } catch(e) {}
-        if(cloudStorage) { cloudSet("myUserNumber",String(personal)); cloudSet(USER_COUNTER_MARKER,"1"); }
+        try { localStorage.setItem("myUserNumber",String(personal)); } catch(e) {}
+        if(cloudStorage) cloudSet("myUserNumber",String(personal));
         showUsersCounter(data.value,personal);
       });
   }).catch(function(){
-    var local=null; try { local=Number(localStorage.getItem("myUserNumber")); } catch(e) {}
+    var local=null;
+    try { local=Number(localStorage.getItem("myUserNumber")); } catch(e) {}
     showUsersCounter(null,local);
   });
 }
